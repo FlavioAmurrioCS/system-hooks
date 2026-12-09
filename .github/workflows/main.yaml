@@ -7,6 +7,9 @@ on:
     branches: [main, test-me-*]
     tags: ["*"]
   pull_request:
+  # release.yaml runs this on a new tag, because tags it creates with the
+  # workflow token don't trigger `push`.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -110,6 +113,9 @@ jobs:
       id-token: write # IMPORTANT: mandatory for sigstore
 
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Download all the dists
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
         with:
@@ -125,9 +131,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         # Skip creation when the release already exists, e.g. created in the UI.
+        # Notes come from the changie version file, without its heading, since
+        # the release title already carries the version.
         run: |
-          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            exit 0
+          fi
+          changes=".changes/${GITHUB_REF_NAME}.md"
+          if [ -f "$changes" ]; then
+            notes="${RUNNER_TEMP}/notes.md"
+            tail -n +3 "$changes" > "$notes"
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" --notes-file "$notes"
+          else
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes
+          fi
       - name: Upload artifact signatures to GitHub Release
         env:
           GITHUB_TOKEN: ${{ github.token }}

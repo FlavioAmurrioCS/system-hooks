@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+# Tags main when a release PR from prepare-release.yaml merges, then runs
+# main.yaml on the tag to publish to PyPI and create the GitHub Release.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .changes/v*.md
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # Only changie is installed; don't install the rest of .config/mise.toml.
+  MISE_TASK_RUN_AUTO_INSTALL: "0"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag
+      actions: write # dispatch main.yaml
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: changie
+          cache: false
+
+      - name: Resolve the version to release
+        id: version
+        run: |
+          set -euo pipefail
+          tag="$(changie latest)"
+          test -n "${tag}"
+          if git rev-parse -q --verify "refs/tags/${tag}" > /dev/null; then
+            echo "Tag ${tag} already exists; nothing to release."
+            echo "create=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "create=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      # Tags created with the workflow token don't trigger `on: push: tags`,
+      # but `workflow_dispatch` is exempt, so main.yaml is started directly.
+      - name: Create the tag and run main.yaml on it
+        if: ${{ steps.version.outputs.create == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
+            -f "ref=refs/tags/${TAG}" -f "sha=${GITHUB_SHA}" > /dev/null
+          gh workflow run main.yaml --repo "${GITHUB_REPOSITORY}" --ref "${TAG}"
