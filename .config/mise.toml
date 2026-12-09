@@ -42,6 +42,32 @@ run = """
 prek autoupdate
 ./main.py
 prek run --all-files || prek run --all-files
+changie new --kind Changed --body "Bump hook versions."
+"""
+
+[tasks.release]
+description = "Roll changelog fragments into a release named after today's date"
+usage = 'arg "[version]" help="Release version, vYYYY.MM.DD. Defaults to today (UTC)."'
+# Linux `sh` is dash, which rejects `pipefail`.
+shell = "bash -c"
+run = """
+set -euo pipefail
+version="${usage_version:-v$(date -u +%Y.%m.%d)}"
+if [[ ! "$version" =~ ^v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$ ]]; then
+  echo "version must look like vYYYY.MM.DD, got $version" >&2
+  exit 1
+fi
+if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
+  echo "tag $version already exists; pass a later version" >&2
+  exit 1
+fi
+if ! compgen -G ".changes/unreleased/*.yaml" > /dev/null; then
+  echo "no fragments in .changes/unreleased; add one with 'changie new'" >&2
+  exit 1
+fi
+# UTC, so the heading date matches the version's date.
+TZ=UTC changie batch "$version"
+changie merge
 """
 
 [settings]

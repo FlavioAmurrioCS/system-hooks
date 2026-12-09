@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+# Opens or updates the `chore(release): vYYYY.MM.DD` PR that rolls the pending
+# changie fragments into CHANGELOG.md. Merging it runs release.yaml.
+name: prepare-release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .changes/unreleased/**
+  # Picks up fragments that waited because today's tag already existed.
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version, vYYYY.MM.DD. Defaults to today (UTC).
+        required: false
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+env:
+  # Only changie is installed; don't install the rest of .config/mise.toml.
+  MISE_TASK_RUN_AUTO_INSTALL: "0"
+
+jobs:
+  prepare-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: changie
+          cache: false
+
+      - name: Batch fragments into a release
+        id: batch
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if ! compgen -G ".changes/unreleased/*.yaml" > /dev/null; then
+            echo "No unreleased fragments; nothing to prepare."
+            echo "prepared=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          version="${INPUT_VERSION:-v$(date -u +%Y.%m.%d)}"
+          if [ -z "${INPUT_VERSION}" ] && git rev-parse -q --verify "refs/tags/${version}" > /dev/null; then
+            echo "::notice::${version} is already released; the fragments wait for tomorrow's run."
+            echo "prepared=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mise run release "${version}"
+          echo "prepared=true" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the release PR
+        if: ${{ steps.batch.outputs.prepared == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.batch.outputs.version }}
+        run: |
+          set -euo pipefail
+          branch="chore/release"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "${branch}"
+          git add .changes CHANGELOG.md
+          git commit -m "chore(release): ${VERSION}"
+          # Pushes with GH_TOKEN through gh's credential helper, which keeps the
+          # token out of .git/config.
+          gh auth setup-git
+          git push --force origin "HEAD:refs/heads/${branch}"
+
+          title="chore(release): ${VERSION}"
+          body="Rolls the pending changelog fragments into \`${VERSION}\`."
+          body="${body} Merging this PR creates the \`${VERSION}\` tag,"
+          body="${body} which publishes to PyPI and creates the GitHub Release."
+          body="${body} It's regenerated from \`main\` whenever more fragments land."
+          num="$(gh pr list --head "${branch}" --base main --state open --json number --jq '.[0].number // ""')"
+          if [ -n "${num}" ]; then
+            gh pr edit "${num}" --title "${title}" --body "${body}"
+          else
+            gh pr create --base main --head "${branch}" --title "${title}" --body "${body}"
+          fi
