@@ -1,4 +1,0 @@
----
-kind: Added
-body: The `vale-sync` hook, which installs the packages a Vale configuration names.
-time: 2026-12-08T23:50:51.978564-05:00
