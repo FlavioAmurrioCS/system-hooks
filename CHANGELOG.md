@@ -1,5 +1,15 @@
 # system-hooks Change Log
 
+## v2026.12.09 - 2026-12-09
+
+### Added
+
+- The `vale-sync` hook, which installs the packages a Vale configuration names.
+
+### Changed
+
+- Bump hook versions.
+
 ## v2026.11.27 - 2026-11-27
 
 ### Changed
