@@ -38,25 +38,25 @@ default_language_version:
   node: 26.13.1
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     mise_tools: [ruff]
     hooks:
       - id: ruff-check
         args: [--fix, --unsafe-fixes]
       - id: ruff-format
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v1.3.0
+    rev: v1.4.0
     mise_tools: [uv]
     hooks:
       - id: ty
         entry: uv check --quiet --preview-features=check-command
   - repo: https://github.com/oxc-project/mirrors-oxfmt
-    rev: v0.82.0
+    rev: v0.83.0
     mise_tools: [oxfmt, node]
     hooks:
       - id: oxfmt
   - repo: https://github.com/oxc-project/mirrors-oxlint
-    rev: v1.97.0
+    rev: v1.60.0
     mise_tools: [oxlint]
     hooks:
       - id: oxlint
@@ -158,7 +158,7 @@ repos:
     hooks:
       - id: hadolint
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.1
+    rev: v0.4.2
     mise_tools: [rumdl]
     hooks:
       - id: rumdl-fmt
@@ -169,7 +169,7 @@ repos:
     hooks:
       - id: mado
   - repo: https://github.com/vale-cli/vale
-    rev: v3.30.0
+    rev: v3.31.0
     mise_tools: [vale]
     hooks:
       # Before `vale`, so a fresh clone has the configuration's packages.
@@ -178,7 +178,7 @@ repos:
         types: [markdown]
       - id: vale-commit-msg
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.4
+    rev: v1.12.0
     mise_tools: [tombi]
     hooks:
       - id: tombi-format
@@ -186,7 +186,7 @@ repos:
       - id: tombi-lint
         args: [--offline]
   - repo: https://github.com/owenlamont/ryl-pre-commit
-    rev: v0.30.0
+    rev: v0.30.1
     mise_tools: [github:owenlamont/ryl]
     hooks:
       - id: ryl-check
@@ -216,7 +216,7 @@ repos:
       - id: check-jsonschema
       - id: check-metaschema
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.13
+    rev: 0.13.15
     mise_tools: [uv]
     hooks:
       - id: pip-compile
@@ -230,7 +230,7 @@ repos:
     hooks:
       - id: uv-to-pipfile
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.24.1
+    rev: 45.35.2
     mise_tools: [npm:renovate, node]
     hooks:
       - id: renovate-config-validator
@@ -242,18 +242,18 @@ repos:
       - id: taplo-lint
         args: []
   - repo: https://github.com/jdx/jactionlint
-    rev: v2.7.1
+    rev: v2.7.2
     mise_tools: [jactionlint]
     hooks:
       - id: jactionlint
   - repo: https://github.com/facebook/pyrefly-pre-commit
-    rev: 1.5.2
+    rev: 1.5.3
     mise_tools: [pypi:pyrefly]
     hooks:
       - id: pyrefly-check
         language: system
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: v8.30.0
     mise_tools: [gitleaks]
     hooks:
       - id: gitleaks
@@ -263,7 +263,7 @@ repos:
     hooks:
       - id: trufflehog
   - repo: https://github.com/betterleaks/betterleaks
-    rev: v1.10.1
+    rev: v2.0.0-rc.21
     mise_tools: [betterleaks]
     hooks:
       - id: betterleaks
