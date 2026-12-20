@@ -16,7 +16,7 @@ settings (`types`, `files`, `pass_filenames`, `require_serial` and so on) into
 every project and keep them updated by hand. This repository keeps the upstream
 definitions and only swaps how the tool runs.
 
-Some upstream hooks also build the tool from source when installed, for example
+Some upstream hooks also build the tool from source when installed, such as
 the Go-based `vale`, `actionlint` and `dockerfmt`. mise installs prebuilt
 binaries, which is much faster.
 
@@ -24,8 +24,8 @@ binaries, which is much faster.
 
 Every hook comes in two variants:
 
-- `<id>` runs the tool from your `PATH`: your activated virtual environment,
-  mise when it's activated in your shell, or a system install. For example, with
+- `<id>` runs the tool from your `PATH`. That covers an activated virtual
+  environment or mise shell, and system installs. With
   `ruff` as a development dependency and the virtual environment active,
   `ruff-check` uses that `ruff`.
 - `mise-<id>` runs the tool through [`mise exec`](https://mise.jdx.dev), for
@@ -62,9 +62,9 @@ not tool versions: those come from your environment or `mise.toml`.
 These hooks don't work on [pre-commit.ci](https://pre-commit.ci): it runs hooks
 without network access and installs nothing for `language: system` hooks. Skip
 them there with `ci: skip: [...]`, or run pre-commit in GitHub Actions instead.
-Install the tools first, for example with
-[`jdx/mise-action`](https://github.com/jdx/mise-action), or use the `mise-`
-variants, which only need mise.
+Install the tools first
+with an action like [`jdx/mise-action`](https://github.com/jdx/mise-action).
+The `mise-` variants only need mise.
 
 ## Available hooks
 
@@ -76,7 +76,8 @@ variants, which only need mise.
 | `oxfmt` | `oxfmt`, `oxfmt-yaml`, `oxfmt-json` | [oxc-project/mirrors-oxfmt](https://github.com/oxc-project/mirrors-oxfmt) |
 | `oxlint` | `oxlint` | [oxc-project/mirrors-oxlint](https://github.com/oxc-project/mirrors-oxlint) |
 | `actionlint` | `actionlint` | [rhysd/actionlint](https://github.com/rhysd/actionlint) |
-| `jactionlint` | `jactionlint` | [jdx/jactionlint](https://github.com/jdx/jactionlint) |
+| `arbitre` | `arbitre` | local, for [jdx/arbitre](https://github.com/jdx/arbitre) |
+| `jactionlint` | `jactionlint` (deprecated, use `arbitre`) | [jdx/jactionlint](https://github.com/jdx/jactionlint) |
 | `zizmor` | `zizmor` | [zizmorcore/zizmor-pre-commit](https://github.com/zizmorcore/zizmor-pre-commit) |
 | `shfmt` | `shfmt` | [scop/pre-commit-shfmt](https://github.com/scop/pre-commit-shfmt) |
 | `bash` | `bash-syntax-check` | local |
@@ -113,22 +114,28 @@ already run mise. See
   usual.
 - A few hooks change upstream defaults, listed in the next section.
 - `check-jsonschema` matches every JSON and YAML file and fails without a
-  schema. Pass one, for example `args: [--schemafile, schema.json]` or
+  schema. Pass one, such as `args: [--schemafile, schema.json]` or
   `args: [--builtin-schema, vendor.github-workflows]`, and set `files:` to the
   files it applies to.
 - `check-metaschema` and `sourcemeta-jsonschema-lint` also match every JSON and
   YAML file, and report the ones that aren't JSON Schemas as invalid. Set
   `files:` to your schema files.
-- Some hooks overlap. For example, `ruff-format` and `rumdl-fmt` both format
+- Some hooks overlap. `ruff-format` and `rumdl-fmt` both format
   Markdown, `ryl-format` and `oxfmt-yaml` both format YAML, `taplo` and
-  `tombi` both format and lint TOML, `actionlint` and `jactionlint` both lint
-  GitHub Actions workflows, and `ty` and `pyrefly-check` both type check
-  Python. Pick one per file type.
+  `tombi` both format and lint TOML, `actionlint`, `arbitre` and `jactionlint`
+  all lint GitHub Actions workflows, and `ty` and `pyrefly-check` both type
+  check Python. Pick one per file type.
+- `jactionlint` was renamed to `arbitre` in v3, which doesn't publish
+  pre-commit hooks. The `jactionlint` hook stays at v2.7.2, the last version
+  under that name. To switch, follow the
+  [migration guide](https://arbitre.jdx.dev/v3-migration).
 - `gitleaks`, `betterleaks`, `trufflehog` and `ripsecrets` all scan for
-  secrets before a commit. `betterleaks` is a fork of `gitleaks` with the same
-  command line. `trufflehog` only reports secrets it verified with the
-  provider, so it needs network access. `ripsecrets` checks the staged files
-  pre-commit passes it, while the others read the git history or diff.
+  secrets before a commit. `betterleaks` is a fork of `gitleaks`. Its v2 hook
+  needs `bash`, and doesn't load configuration or ignore files automatically:
+  set `BETTERLEAKS_CONFIG` and `BETTERLEAKS_IGNORE_FILE`. `trufflehog` only
+  reports secrets it verified with the provider, so it needs network access.
+  `ripsecrets` checks the staged files pre-commit passes it, while the others
+  read the git history or diff.
 
 ## Changed defaults
 
@@ -139,7 +146,7 @@ changes.
 | --- | --- | --- | --- |
 | `ruff-check` | `args: []` | `args: [--fix, --unsafe-fixes]` | Applies all fixes on commit, including [unsafe ones](https://docs.astral.sh/ruff/linter/#fix-safety) that can change behavior. |
 | `ty` | `entry: uv check ... --ty-version=<rev>` | no `--ty-version` | Uses the `ty` in your project environment instead of the hook release's version. Without one, `uv` picks the latest `ty` 0.0.x. |
-| `shfmt` | `args: [--write]` | `args: [--indent=4, --case-indent, --space-redirects, --write]` | Formats with 4-space indents, indented `case` branches and a space after redirect operators. Because the command line sets formatting flags, `shfmt` ignores `.editorconfig`. |
+| `shfmt` | `args: [--write]` | `args: [--indent=4, --case-indent, --space-redirects, --write]` | Formats with 4-space indents, indented `case` branches and a space after redirect operators. Because these flags are on the command line, `shfmt` ignores `.editorconfig`. |
 | `ryl-check`, `ryl-check-markdown` | no `args` | `args: [--fix]` | Applies safe lint fixes to YAML in place. |
 | `tombi-format`, `tombi-lint` | no `args` | `args: [--offline]` | Only uses schemas that `tombi` already cached. |
 | `taplo-lint` | `args: [--default-schema-catalogs]` | `args: []` | Doesn't download schemas from the default schema catalogs. |
@@ -159,9 +166,9 @@ them:
 ## Maintaining
 
 `.pre-commit-config.yaml` in this repository is the source list, not the hook
-setup for this repository. Each entry names an upstream repository and version,
-the hooks to include, any overrides, and a custom `mise_tools` key listing what
-`mise exec` should install.
+setup for this repository. Each entry specifies an upstream repository and
+version, the hooks to include, any overrides, and a custom `mise_tools` key
+listing what `mise exec` should install.
 
 To regenerate `.pre-commit-hooks.yaml`, run:
 
@@ -180,7 +187,8 @@ mise run bump
 
 `bump` doesn't update tool versions in `.config/mise.toml` or the `oxfmt`
 version in `additional_dependencies`. Update those by hand. It adds a
-`Bump hook versions.` changelog fragment.
+`Bump hook versions.` changelog fragment. It skips `jactionlint`, which is
+frozen, and the development releases of `pyrefly`.
 
 ### Changelog and releases
 

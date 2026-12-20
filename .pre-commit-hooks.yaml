@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-09
+# Updated: 2026-12-20
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -213,13 +213,13 @@
 - id: betterleaks
   name: Detect hardcoded secrets
   description: Detect hardcoded secrets using Betterleaks
-  entry: betterleaks git --pre-commit --redact --staged --verbose
+  entry: bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact "$@"' --
   language: system
   pass_filenames: false
 - id: mise-betterleaks
   name: Detect hardcoded secrets
   description: Detect hardcoded secrets using Betterleaks
-  entry: mise exec betterleaks -- betterleaks git --pre-commit --redact --staged --verbose
+  entry: mise exec betterleaks -- bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact "$@"' --
   language: system
   pass_filenames: false
 ################################################################################
@@ -979,6 +979,20 @@
 ################################################################################
 # region: local
 ################################################################################
+- id: arbitre
+  name: arbitre
+  description: Lint GitHub Actions workflow files with arbitre
+  entry: arbitre
+  language: system
+  types: [yaml]
+  files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
+- id: mise-arbitre
+  name: arbitre
+  description: Lint GitHub Actions workflow files with arbitre
+  entry: mise exec github:jdx/arbitre -- arbitre
+  language: system
+  types: [yaml]
+  files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
 - id: bash-syntax-check
   name: bash-syntax-check
   entry: pre-commit hazmat n1 /bin/bash -n --
@@ -1070,32 +1084,32 @@
 ################################################################################
 # Sources
 #   https://github.com/akiomik/mado v0.4.0
-#   https://github.com/astral-sh/ruff-pre-commit v0.17.6
-#   https://github.com/astral-sh/ty-pre-commit v1.3.0
-#   https://github.com/astral-sh/uv-pre-commit 0.13.13
-#   https://github.com/betterleaks/betterleaks v1.10.1
+#   https://github.com/astral-sh/ruff-pre-commit v0.17.8
+#   https://github.com/astral-sh/ty-pre-commit v1.5.0
+#   https://github.com/astral-sh/uv-pre-commit 0.14.0
+#   https://github.com/betterleaks/betterleaks v2.0.3
 #   https://github.com/ComPWA/taplo-pre-commit v0.9.3
-#   https://github.com/ewhauser/shuck v0.2.12
-#   https://github.com/facebook/pyrefly-pre-commit 1.5.2
+#   https://github.com/ewhauser/shuck v0.2.13
+#   https://github.com/facebook/pyrefly-pre-commit 1.5.3
 #   https://github.com/FlavioAmurrioCS/uv-to-pipfile v0.0.7
 #   https://github.com/gitleaks/gitleaks v8.30.1
-#   https://github.com/hadolint/hadolint v2.16.1
-#   https://github.com/jdx/jactionlint v2.7.1
-#   https://github.com/owenlamont/ryl-pre-commit v0.30.0
-#   https://github.com/oxc-project/mirrors-oxfmt v0.82.0
-#   https://github.com/oxc-project/mirrors-oxlint v1.97.0
+#   https://github.com/hadolint/hadolint v2.17.0
+#   https://github.com/jdx/jactionlint v2.7.2
+#   https://github.com/owenlamont/ryl-pre-commit v0.30.1
+#   https://github.com/oxc-project/mirrors-oxfmt v0.83.0
+#   https://github.com/oxc-project/mirrors-oxlint v1.98.0
 #   https://github.com/pre-commit/pre-commit-hooks v6.0.0
 #   https://github.com/python-jsonschema/check-jsonschema 0.40.0
-#   https://github.com/renovatebot/pre-commit-hooks 45.24.1
+#   https://github.com/renovatebot/pre-commit-hooks 45.44.3
 #   https://github.com/reteps/dockerfmt v1.0.0
 #   https://github.com/rhysd/actionlint v1.7.12
-#   https://github.com/rvben/rumdl-pre-commit v0.4.1
+#   https://github.com/rvben/rumdl-pre-commit v0.4.2
 #   https://github.com/scop/pre-commit-shfmt v3.15.0-1
-#   https://github.com/shellcheck-py/shellcheck-py v0.11.0.1-1
+#   https://github.com/shellcheck-py/shellcheck-py v0.12.0.1
 #   https://github.com/sirwart/ripsecrets v0.1.11
 #   https://github.com/sourcemeta/jsonschema v17.3.3
-#   https://github.com/tombi-toml/tombi-pre-commit v1.11.4
-#   https://github.com/trufflesecurity/trufflehog v3.100.1
-#   https://github.com/vale-cli/vale v3.30.0
+#   https://github.com/tombi-toml/tombi-pre-commit v1.12.1
+#   https://github.com/trufflesecurity/trufflehog v3.100.2
+#   https://github.com/vale-cli/vale v3.32.0
 #   https://github.com/zizmorcore/zizmor-pre-commit v1.33.1
 ################################################################################

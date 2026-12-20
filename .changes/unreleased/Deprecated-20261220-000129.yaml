@@ -1,0 +1,4 @@
+---
+kind: Deprecated
+body: The `jactionlint` hook. It stays at v2.7.2, the last version under that name. Use `arbitre`.
+time: 2026-12-20T00:01:29.145797-05:00
