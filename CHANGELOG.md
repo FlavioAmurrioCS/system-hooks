@@ -1,5 +1,20 @@
 # system-hooks Change Log
 
+## v2026.12.20 - 2026-12-20
+
+### Added
+
+- The `arbitre` hook, for the renamed `jactionlint` v3 (local, since upstream publishes no hooks).
+
+### Changed
+
+- `betterleaks` v2, which needs `bash` and no longer finds configuration files automatically.
+- Bump hook versions.
+
+### Deprecated
+
+- The `jactionlint` hook. It stays at v2.7.2, the last version under that name. Use `arbitre`.
+
 ## v2026.12.09 - 2026-12-09
 
 ### Added

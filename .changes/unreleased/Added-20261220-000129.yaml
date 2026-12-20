@@ -1,4 +1,0 @@
----
-kind: Added
-body: The `arbitre` hook, for the renamed `jactionlint` v3 (local, since upstream publishes no hooks).
-time: 2026-12-20T00:01:29.092725-05:00
