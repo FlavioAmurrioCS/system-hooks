@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+# Runs this repository's hooks and posts the results as one sticky PR comment.
+name: pre-commit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # sticky-comment edits one PR comment in place
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: FlavioAmurrioCS/actions/pre-commit@ad973f2ae0a04443e93c46531abc507f9ee3afd1 # v1.1.0
+      - if: ${{ always() }}
+        uses: FlavioAmurrioCS/actions/sticky-comment@ad973f2ae0a04443e93c46531abc507f9ee3afd1 # v1.1.0
