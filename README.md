@@ -184,6 +184,11 @@ To regenerate `.pre-commit-hooks.yaml`, run:
 
 Don't edit `.pre-commit-hooks.yaml` by hand.
 
+`.config/vale.ini` configures `vale`. Git ignores the styles it uses, and on a
+fresh clone the `vale-sync` hook downloads them into `styles/` on the first
+hook run. Add accepted words to
+`styles/config/vocabularies/Project/accept.txt`.
+
 To update every upstream `rev` to its latest tag, then regenerate
 `.pre-commit-hooks.yaml` and run the hooks, run:
 
