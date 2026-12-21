@@ -83,6 +83,7 @@ The `mise-` variants only need mise.
 | `shfmt` | `shfmt` | [scop/pre-commit-shfmt](https://github.com/scop/pre-commit-shfmt) |
 | `bash` | `bash-syntax-check` | local |
 | `changie` | `changie-check` | local |
+| `system-hooks` | `changelog-check` | this repository, see [below](#changelog-check) |
 | `mise` | `mise-fmt`, `mise-lock` | local |
 | `shellcheck` | `shellcheck` | [shellcheck-py/shellcheck-py](https://github.com/shellcheck-py/shellcheck-py) |
 | `shuck` | `shuck` | [ewhauser/shuck](https://github.com/ewhauser/shuck) |
@@ -143,6 +144,46 @@ already run mise. See
   `ripsecrets` checks the staged files pre-commit passes it, while the others
   read the git history or diff.
 
+## `changelog-check`
+
+`changelog-check` fails when a commit or branch changes files you watch without
+adding a changelog entry. This repository's own package provides it: install
+it with `uv tool install system-hooks`, or use `mise-changelog-check`. List the
+watched files in `args`. A directory ends with `/`, and globs work too:
+
+```yaml
+- id: changelog-check
+  args: [src/, pyproject.toml]
+```
+
+- Without any watched files, every change needs an entry. Entry files never
+  count as watched.
+- `--files-from-cmd '<command>'` also watches the files the command prints, one
+  per line, such as `docker-devtools build-context ls`. You can pass it more
+  than once.
+- `--filter-cmd '<command>'` gets the changed, watched files on stdin, one per
+  line. Only the files it prints still need an entry. This repository uses
+  [`scripts/yaml_data_changed.py`](scripts/yaml_data_changed.py) to ignore
+  changes to YAML comments and formatting. You can pass it more than once.
+- Commands run without a shell, from the repository root. They get the
+  compared commits in `CHANGELOG_CHECK_FROM` and `CHANGELOG_CHECK_TO`, which is
+  empty for the staged files.
+- By default, an entry is a file matching
+  `<changesDir>/<unreleasedDir>/*.yaml` from `.changie.yaml`. Without
+  `changie`, pass globs: `args: [--changelog, CHANGELOG.md]`.
+- A branch needs one entry. An entry added or modified earlier on the branch
+  counts for its later commits. The hook compares the staged files with the
+  branch's merge-base on the first of these that exists: `--base`, the pull
+  request's target branch in GitHub Actions (`origin/$GITHUB_BASE_REF`),
+  `origin/HEAD`, `origin/main` and `origin/master`. When none of them exists,
+  it checks staged changes only. For a branch that targets a release branch,
+  pass `--base origin/<release branch>` when you commit locally.
+- To commit a change that doesn't need an entry, skip the hook once with
+  `SKIP=changelog-check git commit`.
+- Anyone can skip a local hook, so also run it in CI on pull requests, with the
+  full history checked out:
+  `pre-commit run changelog-check --from-ref origin/main --to-ref HEAD`.
+
 ## Changed defaults
 
 These hooks don't use the upstream defaults. The `mise-` variants have the same
@@ -174,7 +215,10 @@ them:
 `.pre-commit-config.yaml` in this repository is the source list, not the hook
 setup for this repository. Each entry specifies an upstream repository and
 version, the hooks to include, any overrides, and a custom `mise_tools` key
-listing what `mise exec` should install.
+listing what `mise exec` should install. A local hook can also have a
+`published` key: `main.py` publishes those values instead of this repository's
+own, and `null` removes a key. `changelog-check` uses it to run this checkout's
+code with this repository's `args`.
 
 To regenerate `.pre-commit-hooks.yaml`, run:
 
@@ -216,7 +260,9 @@ Don't edit it by hand.
 
 - Add a fragment for every user-facing change with `changie new`. It's written
   to `.changes/unreleased/`. The kinds are Added, Changed, Deprecated, Removed,
-  Fixed and Security. Changes that only touch CI or docs don't need one.
+  Fixed and Security. Changes that only touch CI or docs don't need one. The
+  `changelog-check` hook enforces this for `src/`, and for
+  `.pre-commit-config.yaml` when more than its comments change.
 - When a fragment is merged to `main`, `prepare-release.yaml` opens or updates a
   `chore(release): vYYYY.MM.DD` PR, named after today's date in UTC. It rolls
   the fragments into `.changes/vYYYY.MM.DD.md` and `CHANGELOG.md`, and the PR
