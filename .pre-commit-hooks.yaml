@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-20
+# Updated: 2026-12-21
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -1077,6 +1077,20 @@
   types: [yaml]
   args: []
   require_serial: false
+- id: vp-check
+  name: vp check
+  description: Oxfmt format, Oxlint lint and tsrs type check via Vite+
+  entry: vp check --fix
+  language: system
+  types_or: [javascript, jsx, ts, tsx, json, yaml, markdown]
+  pass_filenames: false
+- id: mise-vp-check
+  name: vp check
+  description: Oxfmt format, Oxlint lint and tsrs type check via Vite+
+  entry: mise exec vp node -- vp check --fix
+  language: system
+  types_or: [javascript, jsx, ts, tsx, json, yaml, markdown]
+  pass_filenames: false
 ################################################################################
 # endregion: local
 ################################################################################

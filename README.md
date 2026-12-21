@@ -35,7 +35,7 @@ Every hook comes in two variants:
 
 Plain hooks need the tool on `PATH`, and `mise-` hooks need mise installed. A
 few hooks call other programs too: `ty` runs `uv`, `vale-commit-msg` runs `sh`,
-and the `oxfmt` hooks and `renovate-config-validator` need `node`.
+and the `oxfmt` hooks, `vp-check` and `renovate-config-validator` need `node`.
 
 If a plain hook fails with `command not found`, the tool isn't on `PATH`. This
 often happens when you commit from an IDE or git GUI without the virtual
@@ -75,6 +75,7 @@ The `mise-` variants only need mise.
 | `pyrefly` | `pyrefly-check` | [`facebook/pyrefly-pre-commit`](https://github.com/facebook/pyrefly-pre-commit) |
 | `oxfmt` | `oxfmt`, `oxfmt-yaml`, `oxfmt-json` | [oxc-project/mirrors-oxfmt](https://github.com/oxc-project/mirrors-oxfmt) |
 | `oxlint` | `oxlint` | [oxc-project/mirrors-oxlint](https://github.com/oxc-project/mirrors-oxlint) |
+| `vp` | `vp-check` | local, for [voidzero-dev/vite-plus](https://github.com/voidzero-dev/vite-plus) |
 | `actionlint` | `actionlint` | [rhysd/actionlint](https://github.com/rhysd/actionlint) |
 | `arbitre` | `arbitre` | local, for [jdx/arbitre](https://github.com/jdx/arbitre) |
 | `jactionlint` | `jactionlint` (deprecated, use `arbitre`) | [jdx/jactionlint](https://github.com/jdx/jactionlint) |
@@ -124,7 +125,12 @@ already run mise. See
   Markdown, `ryl-format` and `oxfmt-yaml` both format YAML, `taplo` and
   `tombi` both format and lint TOML, `actionlint`, `arbitre` and `jactionlint`
   all lint GitHub Actions workflows, and `ty` and `pyrefly-check` both type
-  check Python. Pick one per file type.
+  check Python. `vp-check` runs the same checks as `oxfmt` and `oxlint`. Pick
+  one per file type.
+- `vp-check` runs `vp check --fix` on every file in the project, not only the
+  staged files, and fails without a `package.json`. It type checks only when
+  `lint.options.typeAware` and `lint.options.typeCheck` are set in
+  `vite.config.ts`.
 - `jactionlint` was renamed to `arbitre` in v3, which doesn't publish
   pre-commit hooks. The `jactionlint` hook stays at v2.7.2, the last version
   under that name. To switch, follow the

@@ -1,7 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 [env]
-SKIP = "sourcemeta-jsonschema-lint,check-jsonschema,check-metaschema,taplo-lint,taplo-format"
+SKIP = "sourcemeta-jsonschema-lint,check-jsonschema,check-metaschema,taplo-lint,taplo-format,vp-check"
 
 [tools]
 "github:akiomik/mado" = "0.4.0"
@@ -35,6 +35,7 @@ tombi = "1.12.0"
 trufflehog = "3.100.2"
 uv = "0.14.0"
 vale = "3.32.0"
+vp = "1.11.1"
 zizmor = "1.33.1"
 
 [tasks.bump]

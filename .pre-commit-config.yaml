@@ -21,6 +21,8 @@ ci:
     - mise-lock
     - changie-check
     - arbitre
+    # Needs a package.json, which this repository doesn't have.
+    - vp-check
     # Downloads packages, and pre-commit.ci has no network access.
     - vale-sync
 exclude: |-
@@ -97,6 +99,16 @@ repos:
         types: [yaml]
         files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
         mise_tools: [github:jdx/arbitre]
+      # Upstream publishes no hooks. Runs on the whole project: given only
+      # unlintable paths, `vp check` fails with "No files found to lint".
+      - id: vp-check
+        name: vp check
+        description: Oxfmt format, Oxlint lint and tsrs type check via Vite+
+        entry: vp check --fix
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json, yaml, markdown]
+        pass_filenames: false
+        mise_tools: [vp, node]
       - id: changie-check
         name: changie-check
         description: Check that changie fragments parse, by running a dry-run batch
