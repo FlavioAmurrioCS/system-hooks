@@ -183,3 +183,9 @@ requirements.txt
 Pipfile.lock
 Pipfile
 .python-version
+
+# Synced by `vale sync`. Only the Project vocabulary is committed.
+styles/*
+!styles/config/
+styles/config/*
+!styles/config/vocabularies/
