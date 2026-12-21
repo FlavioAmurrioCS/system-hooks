@@ -25,10 +25,8 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
-dependencies = [
-  "persistent-cache-decorator",
-  "ruamel-yaml",
-]
+# main.py declares its own dependencies inline; the package needs none.
+dependencies = []
 
 [project.optional-dependencies]
 
@@ -36,6 +34,12 @@ dependencies = [
 dev = [
   { include-group = "test" },
   { include-group = "types" },
+  { include-group = "scripts" },
+]
+# main.py's inline dependencies, so type checkers can resolve its imports.
+scripts = [
+  "persistent-cache-decorator",
+  "ruamel-yaml",
 ]
 test = [
   "pytest",
@@ -59,6 +63,7 @@ Source = "https://github.com/FlavioAmurrioCS/system-hooks"
 
 [project.scripts]
 system-hooks = "system_hooks.__main__:main"
+changelog-check = "system_hooks.changelog_check:main"
 
 ###############################################################################
 # region: hatch

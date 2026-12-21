@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # changelog-check compares the branch with origin/main
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - uses: FlavioAmurrioCS/actions/pre-commit@ad973f2ae0a04443e93c46531abc507f9ee3afd1 # v1.1.0
       - if: ${{ always() }}

@@ -93,6 +93,29 @@ repos:
         types_or: [javascript, jsx, ts, tsx, json, yaml, markdown]
         pass_filenames: false
         mise_tools: [vp, node]
+      # This repository runs its checkout's code: the module only needs the
+      # standard library, and the filter needs ruamel-yaml. It watches the package
+      # users install, and `.pre-commit-config.yaml`, the source of the hook
+      # definitions, when its data changes: the filter drops comment-only
+      # changes. CI and docs changes don't need a fragment.
+      # main.py publishes the `published` values instead, with `language: system`.
+      - id: changelog-check
+        name: changelog-check
+        description: Require a changelog entry when watched files change
+        entry: python src/system_hooks/changelog_check.py
+        language: python
+        additional_dependencies: [ruamel-yaml>=0.19.1]
+        pass_filenames: false
+        always_run: true
+        args:
+          - src/
+          - .pre-commit-config.yaml
+          - --filter-cmd
+          - python scripts/yaml_data_changed.py
+        mise_tools: [pypi:system-hooks]
+        published:
+          entry: changelog-check
+          args: null
       - id: changie-check
         name: changie-check
         description: Check that changie fragments parse, by running a dry-run batch

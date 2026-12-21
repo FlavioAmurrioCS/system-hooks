@@ -20,6 +20,7 @@ from textwrap import dedent
 from typing import TYPE_CHECKING
 from typing import NotRequired
 from typing import TypeVar
+from typing import cast
 
 from persistent_cache.decorators import json_cache
 from ruamel.yaml import YAML
@@ -38,6 +39,8 @@ if TYPE_CHECKING:
         language_version: NotRequired[str]
         language: str
         mise_tools: NotRequired[list[str]]
+        # Values to publish instead of this repository's own; None removes the key.
+        published: NotRequired[dict[str, object]]
 
     class PreCommitConfigRepo(TypedDict):
         repo: str
@@ -134,6 +137,17 @@ def updated_date(new_text: str) -> str:
     return dt.datetime.now(dt.UTC).date().isoformat()
 
 
+def apply_published(hook: PreCommitConfigRepoHook) -> None:
+    """Replace this repository's own values with the `published` ones. None removes a key."""
+    published = hook.pop("published", None) or {}
+    values = cast("dict[str, object]", hook)
+    for key, value in published.items():
+        if value is None:
+            values.pop(key, None)
+        else:
+            values[key] = value
+
+
 def main() -> None:  # noqa: PLR0915
     yaml = LAZY.yaml
     with open(".pre-commit-config.yaml") as f:
@@ -157,6 +171,7 @@ def main() -> None:  # noqa: PLR0915
                 pre_commit_config_repo["hooks"], key=lambda x: x["id"].lower()
             ):
                 mise_tools = local_hook.pop("mise_tools", None) or global_mise_tools
+                apply_published(local_hook)
                 local_hook["language"] = "system"
                 local_hook.pop("additional_dependencies", None)
                 local_hook.pop("language_version", None)
