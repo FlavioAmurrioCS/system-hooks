@@ -178,6 +178,10 @@ watched files in `args`. A directory ends with `/`, and globs work too:
   `origin/HEAD`, `origin/main` and `origin/master`. When none of them exists,
   it checks staged changes only. For a branch that targets a release branch,
   pass `--base origin/<release branch>` when you commit locally.
+- In GitHub Actions, the hook also writes a "Changelog" section for
+  [`FlavioAmurrioCS/actions/sticky-comment`](https://github.com/FlavioAmurrioCS/actions#sticky-comment)
+  to `$RUNNER_TEMP/pr-report/changelog-check.json`. Use `--report-dir DIR` to
+  write it elsewhere, also outside Actions, and `--no-report` to turn it off.
 - To commit a change that doesn't need an entry, skip the hook once with
   `SKIP=changelog-check git commit`.
 - Anyone can skip a local hook, so also run it in CI on pull requests, with the
