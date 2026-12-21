@@ -10,12 +10,15 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import json
 import os
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
+from dataclasses import field
 from typing import TYPE_CHECKING
 from typing import cast
 
@@ -30,6 +33,9 @@ CHANGIE_CONFIGS = (".changie.yaml", ".changie.yml")
 EXIT_OK = 0
 EXIT_MISSING_ENTRY = 1
 EXIT_USAGE = 2
+
+REPORT_ID = PROG
+REPORT_TITLE = "Changelog"
 
 
 class UsageError(Exception):
@@ -214,6 +220,19 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
             "files."
         ),
     )
+    parser.add_argument(
+        "--report-dir",
+        metavar="DIR",
+        help=(
+            "Write a report fragment for FlavioAmurrioCS/actions/sticky-comment to DIR. "
+            "Default in GitHub Actions: $RUNNER_TEMP/pr-report."
+        ),
+    )
+    parser.add_argument(
+        "--no-report",
+        action="store_true",
+        help="Don't write a report fragment, even in GitHub Actions.",
+    )
     return parser.parse_args(argv)
 
 
@@ -247,8 +266,30 @@ def needing_entry(
     return needing
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    args = parse_args(argv)
+@dataclass
+class Outcome:
+    code: int
+    globs: list[str] = field(default_factory=list[str])
+    needing: list[str] = field(default_factory=list[str])
+    entries: list[str] = field(default_factory=list[str])
+    note: str | None = None
+    error: str | None = None
+    changie: bool = True
+
+    def hints(self, *, markdown: bool = False) -> list[str]:
+        def code(text: str) -> str:
+            return f"`{text}`" if markdown else text
+
+        hint = ", such as with `changie new`" if self.changie else ""
+        globs = " or ".join(code(glob) for glob in self.globs)
+        lines = [f"Add one matching {globs}{hint}."]
+        if self.note:
+            lines.append(self.note)
+        lines.append(f"To skip once: {code(f'SKIP={PROG} git commit ...')}")
+        return lines
+
+
+def check(args: argparse.Namespace) -> Outcome:
     changelog = cast("list[str]", args.changelog)
     try:
         globs = entry_globs(changelog)
@@ -261,21 +302,131 @@ def main(argv: Sequence[str] | None = None) -> int:
             cast("list[str]", args.filter_cmd),
             compared,
         )
-        if not needing or any(matches(path, globs) for path in compared.diff(entries_only=True)):
-            return EXIT_OK
+        entries = (
+            sorted(path for path in compared.diff(entries_only=True) if matches(path, globs))
+            if needing
+            else []
+        )
     except UsageError as e:
-        print(f"{PROG}: {e}", file=sys.stderr)
-        return EXIT_USAGE
+        return Outcome(EXIT_USAGE, error=str(e))
+    code = EXIT_MISSING_ENTRY if needing and not entries else EXIT_OK
+    return Outcome(
+        code,
+        globs=globs,
+        needing=sorted(needing),
+        entries=entries,
+        note=compared.note,
+        changie=not changelog,
+    )
 
-    print(f"{PROG}: these changed files need a changelog entry:")
-    for path in sorted(needing):
-        print(f"  {path}")
-    hint = ", such as with `changie new`" if not changelog else ""
-    print(f"Add one matching {' or '.join(globs)}{hint}.")
-    if compared.note:
-        print(compared.note)
-    print(f"To skip once: SKIP={PROG} git commit ...")
-    return EXIT_MISSING_ENTRY
+
+def head_sha() -> str | None:
+    """The commit the report describes: a pull request's head, otherwise the workflow's commit."""
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if event_path:
+        try:
+            with open(event_path, encoding="utf-8") as f:
+                event: object = json.load(f)
+        except (OSError, ValueError):
+            event = None
+        if isinstance(event, dict):
+            pull_request = cast("dict[str, object]", event).get("pull_request")
+            if isinstance(pull_request, dict):
+                head = cast("dict[str, object]", pull_request).get("head")
+                if isinstance(head, dict):
+                    sha = cast("dict[str, object]", head).get("sha")
+                    if isinstance(sha, str) and sha:
+                        return sha
+    return os.environ.get("GITHUB_SHA") or None
+
+
+def run_url() -> str | None:
+    server = os.environ.get("GITHUB_SERVER_URL")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    return f"{server}/{repo}/actions/runs/{run_id}" if server and repo and run_id else None
+
+
+def plural(count: int, word: str) -> str:
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def fragment(outcome: Outcome) -> dict[str, object]:
+    """A version 1 fragment for FlavioAmurrioCS/actions/sticky-comment."""
+    report: dict[str, object] = {"version": 1, "id": REPORT_ID, "title": REPORT_TITLE}
+    if outcome.error is not None:
+        report |= {
+            "status": "neutral",
+            "summary": "Couldn't check for a changelog entry",
+            "details": f"`{PROG}`: {outcome.error}",
+        }
+    elif outcome.code == EXIT_MISSING_ENTRY:
+        report |= {
+            "status": "failure",
+            "summary": (
+                f"{plural(len(outcome.needing), 'changed file')} "
+                f"{'needs' if len(outcome.needing) == 1 else 'need'} a changelog entry"
+            ),
+            "items": [{"name": path, "status": "failure"} for path in outcome.needing],
+            "details": "\n\n".join(outcome.hints(markdown=True)),
+        }
+    elif outcome.needing:
+        report |= {
+            "status": "success",
+            "summary": f"Changelog entry for {plural(len(outcome.needing), 'changed file')}",
+            "items": [{"name": path, "status": "success"} for path in outcome.entries],
+        }
+    else:
+        report |= {"status": "success", "summary": "No watched files changed"}
+    sha = head_sha()
+    if sha:
+        report["sha"] = sha
+    url = run_url()
+    if url:
+        report["runUrl"] = url
+    return report
+
+
+def report_dir(args: argparse.Namespace) -> str | None:
+    """Where to write the fragment, or None to skip it."""
+    if cast("bool", args.no_report):
+        return None
+    explicit = cast("str | None", args.report_dir)
+    if explicit:
+        return explicit
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return None
+    return os.path.join(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir(), "pr-report")
+
+
+def write_report(directory: str, outcome: Outcome) -> None:
+    """Write the fragment. A failure only warns: the check's result stands."""
+    path = os.path.join(directory, f"{REPORT_ID}.json")
+    try:
+        os.makedirs(directory, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(fragment(outcome), f, indent=2)
+            f.write("\n")
+    except OSError as e:
+        print(f"{PROG}: couldn't write the report to {path}: {e}", file=sys.stderr)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = parse_args(argv)
+    outcome = check(args)
+    directory = report_dir(args)
+    if directory:
+        write_report(directory, outcome)
+
+    if outcome.error is not None:
+        print(f"{PROG}: {outcome.error}", file=sys.stderr)
+    elif outcome.code == EXIT_MISSING_ENTRY:
+        print(f"{PROG}: these changed files need a changelog entry:")
+        for path in outcome.needing:
+            print(f"  {path}")
+        for line in outcome.hints():
+            print(line)
+    return outcome.code
 
 
 if __name__ == "__main__":

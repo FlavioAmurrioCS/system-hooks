@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import json
 import os
 import shlex
 import subprocess
 import sys
 from typing import TYPE_CHECKING
+from typing import cast
 
 import pytest
 
@@ -45,7 +47,18 @@ def commit(*files: str, message: str = "change") -> None:
 def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A repository on `feature`, branched from an `origin/main` with one commit."""
     monkeypatch.chdir(tmp_path)
-    for var in ("PRE_COMMIT_FROM_REF", "PRE_COMMIT_TO_REF", "GITHUB_BASE_REF"):
+    for var in (
+        "PRE_COMMIT_FROM_REF",
+        "PRE_COMMIT_TO_REF",
+        "GITHUB_ACTIONS",
+        "GITHUB_BASE_REF",
+        "GITHUB_EVENT_PATH",
+        "GITHUB_REPOSITORY",
+        "GITHUB_RUN_ID",
+        "GITHUB_SERVER_URL",
+        "GITHUB_SHA",
+        "RUNNER_TEMP",
+    ):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
@@ -342,3 +355,123 @@ def test_pull_request_target_branch_is_the_default_base(
     stage("src/app.py")
     assert main(["src/"]) == EXIT_MISSING_ENTRY
     assert "Compared with origin/release." in capsys.readouterr().out
+
+
+def read_report(directory: Path) -> dict[str, object]:
+    with open(directory / "changelog-check.json") as f:
+        return cast("dict[str, object]", json.load(f))
+
+
+@pytest.fixture
+def actions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """GitHub Actions variables for a pull request run. Returns the report directory."""
+    runner_temp = tmp_path / "runner-temp"
+    event = tmp_path / "event.json"
+    event.write_text(json.dumps({"pull_request": {"head": {"sha": "abc123"}}}))
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("RUNNER_TEMP", str(runner_temp))
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+    monkeypatch.setenv("GITHUB_SHA", "merge456")
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    return runner_temp / "pr-report"
+
+
+@pytest.mark.usefixtures("repo")
+def test_no_report_outside_actions(tmp_path: Path) -> None:
+    stage("src/app.py")
+    assert main(["src/"]) == EXIT_MISSING_ENTRY
+    assert not list(tmp_path.rglob("changelog-check.json"))
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_for_missing_entry(actions: Path) -> None:
+    stage("src/app.py", "README.md")
+    assert main(["src/", "*.md"]) == EXIT_MISSING_ENTRY
+    report = read_report(actions)
+    assert report["version"] == 1
+    assert report["id"] == "changelog-check"
+    assert report["title"] == "Changelog"
+    assert report["status"] == "failure"
+    assert report["summary"] == "2 changed files need a changelog entry"
+    assert report["items"] == [
+        {"name": "README.md", "status": "failure"},
+        {"name": "src/app.py", "status": "failure"},
+    ]
+    details = cast("str", report["details"])
+    assert "Add one matching `.changes/unreleased/*.yaml`, such as with `changie new`." in details
+    assert "Compared with origin/main." in details
+    assert "`SKIP=changelog-check git commit ...`" in details
+    assert report["sha"] == "abc123"
+    assert report["runUrl"] == "https://github.com/owner/repo/actions/runs/42"
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_summary_for_one_file(actions: Path) -> None:
+    stage("src/app.py")
+    assert main(["src/"]) == EXIT_MISSING_ENTRY
+    assert read_report(actions)["summary"] == "1 changed file needs a changelog entry"
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_for_entry_present(actions: Path) -> None:
+    stage("src/app.py", FRAGMENT)
+    assert main(["src/"]) == EXIT_OK
+    report = read_report(actions)
+    assert report["status"] == "success"
+    assert report["summary"] == "Changelog entry for 1 changed file"
+    assert report["items"] == [{"name": FRAGMENT, "status": "success"}]
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_for_no_watched_changes(actions: Path) -> None:
+    stage("README.md")
+    assert main(["src/"]) == EXIT_OK
+    report = read_report(actions)
+    assert report["status"] == "success"
+    assert report["summary"] == "No watched files changed"
+    assert "items" not in report
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_for_usage_error(actions: Path) -> None:
+    assert main(["--base", "nope"]) == EXIT_USAGE
+    report = read_report(actions)
+    assert report["status"] == "neutral"
+    assert "--base 'nope'" in cast("str", report["details"])
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_sha_falls_back_to_github_sha(
+    actions: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("GITHUB_EVENT_PATH")
+    assert main([]) == EXIT_OK
+    assert read_report(actions)["sha"] == "merge456"
+
+
+@pytest.mark.usefixtures("repo")
+def test_no_report_flag(actions: Path) -> None:
+    assert main(["--no-report"]) == EXIT_OK
+    assert not actions.exists()
+
+
+@pytest.mark.usefixtures("repo")
+def test_report_dir_outside_actions(tmp_path: Path) -> None:
+    stage("src/app.py")
+    directory = tmp_path / "reports"
+    assert main(["--report-dir", str(directory), "src/"]) == EXIT_MISSING_ENTRY
+    report = read_report(directory)
+    assert report["status"] == "failure"
+    assert "sha" not in report
+
+
+@pytest.mark.usefixtures("repo")
+def test_unwritable_report_dir_only_warns(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    blocker = tmp_path / "file"
+    blocker.write_text("")
+    assert main(["--report-dir", str(blocker / "sub")]) == EXIT_OK
+    assert "couldn't write the report" in capsys.readouterr().err
