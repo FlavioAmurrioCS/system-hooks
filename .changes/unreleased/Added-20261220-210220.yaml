@@ -1,4 +1,0 @@
----
-kind: Added
-body: The `vp-check` hook, for Vite+ (local, since upstream publishes no hooks).
-time: 2026-12-20T21:02:20.041061-05:00

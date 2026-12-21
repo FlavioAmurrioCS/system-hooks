@@ -1,5 +1,13 @@
 # system-hooks Change Log
 
+## v2026.12.21 - 2026-12-21
+
+### Added
+
+- The `vp-check` hook, for Vite+ (local, since upstream publishes no hooks).
+- The `changelog-check` hook, which requires a changelog entry when watched files change.
+- A "Changelog" section from `changelog-check` for the `sticky-comment` action in GitHub Actions.
+
 ## v2026.12.20 - 2026-12-20
 
 ### Added
