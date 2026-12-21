@@ -304,8 +304,8 @@ repos:
         language: system
         args: []
   # Frozen: v3 is renamed to arbitre and publishes no hooks. See the local `arbitre` hook.
-  - repo: https://github.com/jdx/jactionlint
-    rev: v2.7.2
+  - repo: https://github.com/jdx/arbitre
+    rev: v3.0.0
     mise_tools: [jactionlint]
     hooks:
       - id: jactionlint
