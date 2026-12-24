@@ -30,8 +30,6 @@ T = TypeVar("T")
 if TYPE_CHECKING:
     from typing import TypedDict
 
-    from ruamel.yaml import YAML
-
     class PreCommitConfigRepoHook(TypedDict):
         id: str
         entry: str
@@ -119,20 +117,28 @@ def fetch_remote_file(*, url: str, rev: str, path: str = ".pre-commit-hooks.yaml
         return git("show", f"FETCH_HEAD:{path}")
 
 
-def without_updated_line(text: str) -> list[str]:
-    """Lines to compare between runs: no date line, and no indentation formatters change."""
-    return [line.strip() for line in text.splitlines() if not line.startswith(UPDATED_PREFIX)]
+def comparable(text: str) -> tuple[object, list[str]]:
+    """What decides the date: the hooks' data and the comment lines.
+
+    Formatters change quotes and indentation, so the text itself isn't compared.
+    """
+    comments = [
+        line.strip()
+        for line in text.splitlines()
+        if line.lstrip().startswith("#") and not line.startswith(UPDATED_PREFIX)
+    ]
+    return YAML(typ="safe").load(text), comments
 
 
 def updated_date(new_text: str) -> str:
     """Keep the previous date unless the hooks or sources changed."""
     try:
-        with open(OUTPUT_FILE) as f:
+        with open(OUTPUT_FILE, encoding="utf-8") as f:
             old_text = f.read()
     except FileNotFoundError:
         old_text = ""
     old_dates = [line for line in old_text.splitlines() if line.startswith(UPDATED_PREFIX)]
-    if old_dates and without_updated_line(old_text) == without_updated_line(new_text):
+    if old_dates and comparable(old_text) == comparable(new_text):
         return old_dates[0].removeprefix(UPDATED_PREFIX)
     return dt.datetime.now(dt.UTC).date().isoformat()
 
@@ -150,7 +156,7 @@ def apply_published(hook: PreCommitConfigRepoHook) -> None:
 
 def main() -> None:  # noqa: PLR0915
     yaml = LAZY.yaml
-    with open(".pre-commit-config.yaml") as f:
+    with open(".pre-commit-config.yaml", encoding="utf-8") as f:
         pre_commit_config: PreCommitConfig = yaml.load(f)
 
     buf = StringIO()
@@ -244,7 +250,7 @@ def main() -> None:  # noqa: PLR0915
     text = buf.getvalue().rstrip() + "\n"
     header, sep, body = text.partition("---\n")
     text = f"{header}{sep}{UPDATED_PREFIX}{updated_date(text)}\n{body}"
-    with open(OUTPUT_FILE, "w") as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(text)
 
 

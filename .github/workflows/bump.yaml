@@ -45,10 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # main.py moves the `# Updated:` date on every run here, since the
-          # formatter changes the quotes it compares, so a new date alone isn't
-          # a change.
-          if git diff --quiet -I '^# Updated: ' -- .pre-commit-hooks.yaml; then
+          if git diff --quiet -- .pre-commit-hooks.yaml; then
             echo "The manifest is up to date."
             exit 0
           fi

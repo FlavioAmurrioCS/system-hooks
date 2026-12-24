@@ -104,6 +104,8 @@ python = [
 [tool.pytest]
 minversion = "9.0"
 testpaths = ["tests"]
+# main.py is a script at the repository root, not part of the package.
+pythonpath = ["."]
 # strict: strict_config, strict_markers, strict_parametrization_ids, strict_xfail
 strict = true
 addopts = ["-ra", "--cov"]
@@ -115,7 +117,7 @@ addopts = ["-ra", "--cov"]
 # region: coverage
 ###############################################################################
 [tool.coverage.run]
-source_pkgs = ["system_hooks", "tests"]
+source_pkgs = ["system_hooks", "tests", "main"]
 branch = true
 parallel = true
 omit = [
@@ -202,6 +204,8 @@ reportUnusedImport = false
 [tool.pyrefly]
 # https://pyrefly.org/en/docs/configuration/
 preset = "strict"
+# src/ for the package, and the root for main.py, which the tests import.
+search-path = ["src", "."]
 
 [tool.ty.rules]
 # https://docs.astral.sh/ty/reference/configuration/
