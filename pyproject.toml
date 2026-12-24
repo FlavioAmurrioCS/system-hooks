@@ -99,6 +99,19 @@ python = [
 ###############################################################################
 
 ###############################################################################
+# region: pytest
+###############################################################################
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+# strict: strict_config, strict_markers, strict_parametrization_ids, strict_xfail
+strict = true
+addopts = ["-ra", "--cov"]
+###############################################################################
+# endregion: pytest
+###############################################################################
+
+###############################################################################
 # region: coverage
 ###############################################################################
 [tool.coverage.run]
@@ -111,10 +124,11 @@ omit = [
 ]
 
 [tool.coverage.paths]
-system_hooks = ["src/system_hooks"]
-tests = ["tests"]
+system_hooks = ["src/system_hooks", "*/src/system_hooks"]
+tests = ["tests", "*/tests"]
 
 [tool.coverage.report]
+show_missing = true
 exclude_lines = [
   "no cov",
   "if __name__ == .__main__.:",

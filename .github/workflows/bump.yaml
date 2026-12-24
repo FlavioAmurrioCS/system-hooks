@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+# Finishes a Renovate PR that changes a hook's rev, as `mise run bump` does
+# locally: regenerates .pre-commit-hooks.yaml, adds a changie entry, and pushes
+# both to the PR branch. Commits pushed with the workflow token get their
+# checks only after someone clicks "Approve workflows to run".
+name: bump
+
+on:
+  pull_request:
+    paths:
+      - .pre-commit-config.yaml
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  bump:
+    # A PR from a fork gets a read-only token, so only Renovate's own branches.
+    if: >-
+      github.event.pull_request.user.login == 'renovate[bot]'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push to the PR branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0 # the changie check compares with the base branch
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Linux `env` doesn't split the shebang's arguments, so call uv directly.
+      - run: uv run --script main.py
+      # The hooks format main.py's output. The next step decides what to commit.
+      - run: prek run --files .pre-commit-hooks.yaml || true
+      - name: Commit and push
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # main.py moves the `# Updated:` date on every run here, since the
+          # formatter changes the quotes it compares, so a new date alone isn't
+          # a change.
+          if git diff --quiet -I '^# Updated: ' -- .pre-commit-hooks.yaml; then
+            echo "The manifest is up to date."
+            exit 0
+          fi
+          if git diff --quiet "$BASE...HEAD" -- .changes/unreleased; then
+            changie new --kind Changed --body "Bump hook versions."
+          fi
+          git add .pre-commit-hooks.yaml .changes/unreleased
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Regenerate .pre-commit-hooks.yaml"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$BRANCH"

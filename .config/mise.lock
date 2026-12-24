@@ -25,6 +25,12 @@ url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_
 url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924893"
 provenance = "github-attestations"
 
+[tools.actionlint."platforms.windows-x64"]
+checksum = "sha256:6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9"
+url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip"
+url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924919"
+provenance = "github-attestations"
+
 [[tools.betterleaks]]
 version = "2.0.3"
 backend = "aqua:betterleaks/betterleaks"
@@ -46,6 +52,12 @@ provenance = "cosign"
 checksum = "sha256:66b4ee570aeb0a8183503c89f39c5f619a526756ddc07ceaf67e7903754b7fce"
 url = "https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/891866110"
+provenance = "cosign"
+
+[tools.betterleaks."platforms.windows-x64"]
+checksum = "sha256:16a54819cfa171e42f71ff2814ae88c4bd6d29761b53d2c62b0d0b50f059b2f6"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_windows_x64.zip"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/891866120"
 provenance = "cosign"
 
 [[tools.changie]]
@@ -71,6 +83,12 @@ url = "https://github.com/miniscruff/changie/releases/download/v1.27.0/changie_1
 url_api = "https://api.github.com/repos/miniscruff/changie/releases/assets/839823874"
 provenance = "cosign"
 
+[tools.changie."platforms.windows-x64"]
+checksum = "sha256:b2b21545646efc16b080187652e8c34ac75307914d9f06bed22c11b6965a1232"
+url = "https://github.com/miniscruff/changie/releases/download/v1.27.0/changie_1.27.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/miniscruff/changie/releases/assets/839823876"
+provenance = "cosign"
+
 [[tools."github:akiomik/mado"]]
 version = "0.4.0"
 backend = "github:akiomik/mado"
@@ -94,6 +112,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/akiomik/mado/releases/download/v0.4.0/mado-macOS-arm64.tar.gz"
 url_api = "https://api.github.com/repos/akiomik/mado/releases/assets/680622641"
 
+[tools."github:akiomik/mado"."platforms.windows-x64"]
+checksum = "sha256:e77719339517387b61b0dbea7c61a13c33043e0b99d52aa0f84bbeb3d2cc1610"
+checksum_source = "mise-versions"
+url = "https://github.com/akiomik/mado/releases/download/v0.4.0/mado-Windows-msvc-x86_64.zip"
+url_api = "https://api.github.com/repos/akiomik/mado/releases/assets/680622625"
+
 [[tools."github:ewhauser/shuck"]]
 version = "0.2.13"
 backend = "github:ewhauser/shuck"
@@ -115,6 +139,12 @@ provenance = "github-attestations"
 checksum = "sha256:fc19fab62febc8df19e943e706e0598db085dce69b7869305a7bad147a4b40ff"
 url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-aarch64-apple-darwin.tar.xz"
 url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171313"
+provenance = "github-attestations"
+
+[tools."github:ewhauser/shuck"."platforms.windows-x64"]
+checksum = "sha256:566afc57166abfa3c30af6cb3a59260bc23368fd36437ac7c8ae4c3ec5396685"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171480"
 provenance = "github-attestations"
 
 [[tools."github:jdx/arbitre"]]
@@ -140,6 +170,12 @@ url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_dar
 url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431399"
 provenance = "github-attestations"
 
+[tools."github:jdx/arbitre"."platforms.windows-x64"]
+checksum = "sha256:90d7462c40342aff12c4205a388a400aa91ebeda896801b99ade879dbbd8f2fa"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431530"
+provenance = "github-attestations"
+
 [[tools."github:owenlamont/ryl"]]
 version = "0.30.1"
 backend = "github:owenlamont/ryl"
@@ -163,10 +199,17 @@ url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-a
 url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045837"
 provenance = "github-attestations"
 
+[tools."github:owenlamont/ryl"."platforms.windows-x64"]
+checksum = "sha256:03798d44459c51fc12b0581394aea41753b9ec43dcfef0fd2b82bb65fe373d41"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045926"
+provenance = "github-attestations"
+
 [[tools."github:reteps/dockerfmt"]]
 version = "1.0.0"
 backend = "github:reteps/dockerfmt"
 specifiers = ["1.0.0"]
+unsupported_platforms = ["windows-x64"]
 
 [tools."github:reteps/dockerfmt"."platforms.linux-arm64"]
 checksum = "sha256:fb361d10597b998766c72db47c4a70350832860571bb772a8b8cfc780377b7c9"
@@ -209,6 +252,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332059"
 
+[tools.gitleaks."platforms.windows-x64"]
+checksum = "sha256:d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+checksum_source = "mise-versions"
+url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip"
+url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378333178"
+
 [[tools.hadolint]]
 version = "2.17.0"
 backend = "aqua:hadolint/hadolint"
@@ -230,6 +279,12 @@ provenance = "github-attestations"
 checksum = "sha256:bb33421eb8104943f62039656aeb8396a2fbc129a3f83f658217c54ca10c04f2"
 url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-macos-arm64"
 url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831756"
+provenance = "github-attestations"
+
+[tools.hadolint."platforms.windows-x64"]
+checksum = "sha256:c091485e4f0aff4756fb55162f47de3188e052f80dcc2faf01b456ab3bd0795a"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831762"
 provenance = "github-attestations"
 
 [[tools.jactionlint]]
@@ -255,6 +310,12 @@ url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2
 url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/876506001"
 provenance = "github-attestations"
 
+[tools.jactionlint."platforms.windows-x64"]
+checksum = "sha256:157653fd89b3e00dd147bfe5bd668d9f9adf77106a71b66df41cddcbb10a13ec"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_windows_amd64.zip"
+url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/876506075"
+provenance = "github-attestations"
+
 [[tools.jsonschema]]
 version = "17.3.3"
 backend = "aqua:sourcemeta/jsonschema"
@@ -278,6 +339,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-darwin-arm64.zip"
 url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917860"
 
+[tools.jsonschema."platforms.windows-x64"]
+checksum = "sha256:0811b2a09bd1eae6260d1f3e9b2427c8115c04e32a274ebe311ae899d786b535"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917888"
+
 [[tools.node]]
 version = "26.13.1"
 backend = "core:node"
@@ -294,6 +361,10 @@ url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-x64.tar.gz"
 [tools.node."platforms.macos-arm64"]
 checksum = "sha256:aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735"
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz"
+
+[tools.node."platforms.windows-x64"]
+checksum = "sha256:e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7"
+url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools.oxfmt]]
 version = "0.83.0"
@@ -327,10 +398,17 @@ checksum_source = "mise-versions"
 url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562565"
 
+[tools.oxlint."platforms.windows-x64"]
+checksum = "sha256:2b12e721566d7d92d8a89482f85fec7efb246b147a12274f46bed8079b67becf"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562708"
+
 [[tools.pre-commit]]
 version = "4.7.0"
 backend = "aqua:pre-commit/pre-commit"
 specifiers = ["4.7.0"]
+unsupported_platforms = ["windows-x64"]
 
 [tools.pre-commit."platforms.linux-arm64"]
 checksum = "sha256:393488513aed286d7a5a978a1fe79b2f5a8802927242a2d241ff10c1a8e8c885"
@@ -373,6 +451,12 @@ url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-apple
 url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080816"
 provenance = "github-attestations"
 
+[tools.prek."platforms.windows-x64"]
+checksum = "sha256:c077339127e07fea07d645ee25b007e454527b45aa9af1671d7644ce20481c21"
+url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080950"
+provenance = "github-attestations"
+
 [[tools."pypi:check-jsonschema"]]
 version = "0.40.0"
 backend = "pypi:check-jsonschema"
@@ -401,7 +485,10 @@ uv = { path = "mise/locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:757868bd95
 version = "0.1.11"
 backend = "aqua:sirwart/ripsecrets"
 specifiers = ["0.1.11"]
-unsupported_platforms = ["linux-arm64"]
+unsupported_platforms = [
+    "linux-arm64",
+    "windows-x64",
+]
 
 [tools.ripsecrets."platforms.linux-x64"]
 checksum = "sha256:9daf017dfdea242a58f672450a2526f0406211afe9e872c740adc49b42feccf5"
@@ -436,6 +523,12 @@ url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-a
 url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881325"
 provenance = "github-attestations"
 
+[tools.ruff."platforms.windows-x64"]
+checksum = "sha256:ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881727"
+provenance = "github-attestations"
+
 [[tools.rumdl]]
 version = "0.4.2"
 backend = "aqua:rvben/rumdl"
@@ -457,6 +550,12 @@ provenance = "github-attestations"
 checksum = "sha256:955132f6a20e44fcfb1bac4b1ae53996e463b00679ee27fb752f4f70c70531b6"
 url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681794"
+provenance = "github-attestations"
+
+[tools.rumdl."platforms.windows-x64"]
+checksum = "sha256:c11b9f638c954cdc8701276519f95d8eee8a753cfb243c824e108e14d3a4915c"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681795"
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
@@ -482,6 +581,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
+[tools.shellcheck."platforms.windows-x64"]
+checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
+
 [[tools.shfmt]]
 version = "3.15.0"
 backend = "aqua:mvdan/sh"
@@ -505,6 +610,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_arm64"
 url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762072"
 
+[tools.shfmt."platforms.windows-x64"]
+checksum = "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
+
 [[tools.taplo]]
 version = "0.10.0"
 backend = "aqua:tamasfe/taplo"
@@ -524,6 +635,11 @@ url_api = "https://api.github.com/repos/tamasfe/taplo/releases/assets/257322600"
 checksum = "sha256:713734314c3e71894b9e77513c5349835eefbd52908445a0d73b0c7dc469347d"
 url = "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-darwin-aarch64.gz"
 url_api = "https://api.github.com/repos/tamasfe/taplo/releases/assets/257323110"
+
+[tools.taplo."platforms.windows-x64"]
+checksum = "sha256:1615eed140039bd58e7089109883b1c434de5d6de8f64a993e6e8c80ca57bdf9"
+url = "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/tamasfe/taplo/releases/assets/257323062"
 
 [[tools.tombi]]
 version = "1.12.0"
@@ -548,6 +664,12 @@ url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1
 url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060807"
 provenance = "github-attestations"
 
+[tools.tombi."platforms.windows-x64"]
+checksum = "sha256:9e58fccae8a9af1d293ab905cc12cfa3a019c6ba6cdd70af8ac8ec6ccc3ea2a3"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060975"
+provenance = "github-attestations"
+
 [[tools.trufflehog]]
 version = "3.100.2"
 backend = "aqua:trufflesecurity/trufflehog"
@@ -569,6 +691,12 @@ url_api = "https://api.github.com/repos/trufflesecurity/trufflehog/releases/asse
 checksum = "sha256:a80f1a5414c21d37ca9d3a02db71f5a104e6e0107e2214caed75136475a8786c"
 url = "https://github.com/trufflesecurity/trufflehog/releases/download/v3.100.2/trufflehog_3.100.2_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/trufflesecurity/trufflehog/releases/assets/896622617"
+
+[tools.trufflehog."platforms.windows-x64"]
+checksum = "sha256:f36a5a58cb39741ada5f0d972a947a1efc5c9574bde2e0a6b4e4de609eee3e6c"
+checksum_source = "mise-versions"
+url = "https://github.com/trufflesecurity/trufflehog/releases/download/v3.100.2/trufflehog_3.100.2_windows_amd64.tar.gz"
+url_api = "https://api.github.com/repos/trufflesecurity/trufflehog/releases/assets/896622943"
 
 [[tools.uv]]
 version = "0.14.0"
@@ -593,6 +721,12 @@ url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
 
+[tools.uv."platforms.windows-x64"]
+checksum = "sha256:4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898258082"
+provenance = "github-attestations"
+
 [[tools.vale]]
 version = "3.32.0"
 backend = "aqua:vale-cli/vale"
@@ -615,6 +749,12 @@ checksum = "sha256:890a9d03d22e3552f5086f456f6f9e87dd4d50ffb77619a113fe3410c32be
 checksum_source = "mise-versions"
 url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_macOS_arm64.tar.gz"
 url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422966"
+
+[tools.vale."platforms.windows-x64"]
+checksum = "sha256:7d2015ac2e57b0b603b9d2ff36f4b8c6dbca082196902885cb4b926a29a93cb7"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Windows_64-bit.zip"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887423075"
 
 [[tools.vp]]
 version = "1.11.1"
@@ -646,4 +786,10 @@ provenance = "github-attestations"
 checksum = "sha256:68516d45723aac36e9c87c47d56e8418009fcb919c6ceb44514d85b9d0c1c011"
 url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655957"
+provenance = "github-attestations"
+
+[tools.zizmor."platforms.windows-x64"]
+checksum = "sha256:f02ebeedf651da468b4de19d31f0609050af74e11be41dc46d82e355cf44f68b"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655954"
 provenance = "github-attestations"

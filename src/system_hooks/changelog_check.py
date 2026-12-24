@@ -12,6 +12,7 @@ import argparse
 import fnmatch
 import json
 import os
+import posixpath
 import re
 import shlex
 import subprocess
@@ -56,7 +57,8 @@ def git(*args: str) -> str:
 
 
 def paths(output: str) -> set[str]:
-    return {os.path.normpath(line) for line in output.splitlines() if line.strip()}
+    # Git prints `/` on every platform, and the patterns use `/` too.
+    return {posixpath.normpath(line) for line in output.splitlines() if line.strip()}
 
 
 def resolves(ref: str) -> bool:
@@ -131,7 +133,7 @@ def changie_globs() -> list[str]:
 
     changes = key("changesDir", ".changes")
     unreleased = key("unreleasedDir", "unreleased")
-    return [f"{os.path.normpath(os.path.join(changes, unreleased))}/*.yaml"]
+    return [f"{posixpath.normpath(posixpath.join(changes, unreleased))}/*.yaml"]
 
 
 def run_cmd(option: str, command: str, compared: Comparison, stdin: str = "") -> set[str]:
