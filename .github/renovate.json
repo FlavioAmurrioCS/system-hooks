@@ -1,8 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>FlavioAmurrioCS/renovate-config"],
-  "enabledManagers": ["github-actions", "mise", "pep621", "pre-commit"],
+  "enabledManagers": ["github-actions", "mise", "pep621", "pre-commit", "custom.regex"],
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Node.js version pre-commit uses for hooks with `language: node`, which must match mise",
+      "managerFilePatterns": ["/^\\.pre-commit-config\\.yaml$/"],
+      "matchStrings": ["default_language_version:\\s*\\n\\s+node:\\s*(?<currentValue>\\S+)"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version"
+    }
+  ],
   "packageRules": [
     {
       "description": "jactionlint v3 is arbitre and publishes no pre-commit hooks, which breaks main.py",
@@ -14,6 +24,12 @@
       "matchDepNames": ["jactionlint", "jdx/jactionlint"],
       "matchUpdateTypes": ["replacement"],
       "enabled": false
+    },
+    {
+      "description": "Update Node.js in .config/mise/config.toml and default_language_version together",
+      "matchManagers": ["mise", "custom.regex"],
+      "matchDepNames": ["node"],
+      "groupName": "Node.js"
     },
     {
       "description": "Update actionlint in .config/mise/config.toml and .pre-commit-config.yaml together",
