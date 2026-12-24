@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
 ---
-# Finishes a Renovate PR that changes a hook's rev, as `mise run bump` does
-# locally: regenerates .pre-commit-hooks.yaml, adds a changie entry, and pushes
-# both to the PR branch. Commits pushed with the workflow token get their
-# checks only after someone clicks "Approve workflows to run".
+# Finishes a Renovate PR that changes .pre-commit-config.yaml, such as a hook's
+# rev or the Node.js version, as `mise run bump` does locally: regenerates
+# .pre-commit-hooks.yaml, adds a changie entry when changelog-check needs one,
+# and pushes both to the PR branch. Commits pushed with the workflow token get
+# their checks only after someone clicks "Approve workflows to run".
 name: bump
 
 on:
@@ -40,21 +41,29 @@ jobs:
       - run: prek run --files .pre-commit-hooks.yaml || true
       - name: Commit and push
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- .pre-commit-hooks.yaml; then
-            echo "The manifest is up to date."
+            body="Update the tool versions this repository's own checks use. Published hooks are unchanged."
+          else
+            git add .pre-commit-hooks.yaml
+            body="Bump hook versions."
+          fi
+          # Fails when the config's data changed and the branch has no entry.
+          if ! prek run changelog-check --all-files > /dev/null; then
+            changie new --kind Changed --body "$body"
+            # The hooks format the new entry, such as ryl adding `---`.
+            prek run --files .changes/unreleased/*.yaml > /dev/null || true
+            git add .changes/unreleased
+          fi
+          if git diff --cached --quiet; then
+            echo "Nothing to add."
             exit 0
           fi
-          if git diff --quiet "$BASE...HEAD" -- .changes/unreleased; then
-            changie new --kind Changed --body "Bump hook versions."
-          fi
-          git add .pre-commit-hooks.yaml .changes/unreleased
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Regenerate .pre-commit-hooks.yaml"
+            commit -m "Add the generated manifest and changelog entry"
           gh auth setup-git
           git push origin "HEAD:refs/heads/$BRANCH"
