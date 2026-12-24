@@ -1,4 +1,0 @@
----
-kind: Fixed
-body: "`changelog-check` finds changed files on Windows, where it compared `\\` paths with `/` patterns."
-time: 2026-12-24T03:23:22.017789-05:00
