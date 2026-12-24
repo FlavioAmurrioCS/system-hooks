@@ -182,7 +182,6 @@ requirements.txt
 .rumdl_cache
 Pipfile.lock
 Pipfile
-.python-version
 
 # Synced by `vale sync`. Only the Project vocabulary is committed.
 styles/*

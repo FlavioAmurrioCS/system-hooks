@@ -73,27 +73,6 @@ source = "vcs"
 
 [tool.hatch.build.hooks.vcs]
 version-file = "src/system_hooks/_version.py"
-
-[tool.hatch.envs.hatch-test]
-dependency-groups = [
-  "test",
-]
-
-[tool.hatch.envs.types]
-dependency-groups = [
-  "types",
-]
-
-[tool.hatch.envs.types.scripts]
-check = "pyrefly check"
-
-[[tool.hatch.envs.hatch-test.matrix]]
-python = [
-  "3.11",
-  "3.12",
-  "3.13",
-  "3.14",
-]
 ###############################################################################
 # endregion: hatch
 ###############################################################################
@@ -143,9 +122,6 @@ exclude_lines = [
 ###############################################################################
 # region: ruff
 ###############################################################################
-[tool.hatch.envs.hatch-static-analysis]
-config-path = "none"
-
 [tool.ruff.lint.isort]
 force-single-line = true
 
@@ -158,6 +134,7 @@ select = [
 ]
 ignore = [
   "COM812",  # missing-trailing-comma
+  "CPY001",  # missing-copyright
   "D",  # pydocstyle
   "ERA001",  # commented-out-code
   "EXE003",  # shebang-missing-python
@@ -165,7 +142,6 @@ ignore = [
   "PTH",  # flake8-use-pathlib
   "T20",  # flake8-print
   "PLC0415",  # import-outside-top-level
-  "CPY001",  # missing-copyright-notice
 ]
 
 [tool.ruff.format]
@@ -174,7 +150,8 @@ docstring-code-line-length = 100
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = [
-  "S101",
+  "PLR2004",  # magic-value-comparison
+  "S101",  # assert
 ]
 ###############################################################################
 # endregion: ruff
@@ -183,24 +160,6 @@ docstring-code-line-length = 100
 ###############################################################################
 # region: type-checkers
 ###############################################################################
-[tool.mypy]
-# https://mypy.readthedocs.io/en/stable/config_file.html
-strict = true
-
-[tool.zuban]
-# https://docs.zubanls.com/en/latest/usage.html#configuration
-mode = "default"
-strict = true
-
-[tool.pyright]
-# https://github.com/microsoft/pyright/blob/main/docs/configuration.md
-typeCheckingMode = "strict"
-reportUnusedImport = false
-
-# [tool.basedpyright]
-# # https://docs.basedpyright.com/latest/configuration/config-files/
-# typeCheckingMode = "all"
-
 [tool.pyrefly]
 # https://pyrefly.org/en/docs/configuration/
 preset = "strict"
