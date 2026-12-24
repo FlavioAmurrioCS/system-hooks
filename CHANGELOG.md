@@ -1,5 +1,11 @@
 # system-hooks Change Log
 
+## v2026.12.24 - 2026-12-24
+
+### Fixed
+
+- `changelog-check` finds changed files on Windows, where it compared `\` paths with `/` patterns.
+
 ## v2026.12.21 - 2026-12-21
 
 ### Added
