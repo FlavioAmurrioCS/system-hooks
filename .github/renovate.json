@@ -26,6 +26,12 @@
       "enabled": false
     },
     {
+      "description": "Pin mise tools from GitHub without the tags' `v` prefix, as the other pins are written",
+      "matchManagers": ["mise"],
+      "matchDatasources": ["github-releases", "github-tags"],
+      "extractVersion": "^v?(?<version>.+)$"
+    },
+    {
       "description": "Update Node.js in .config/mise/config.toml and default_language_version together",
       "matchManagers": ["mise", "custom.regex"],
       "matchDepNames": ["node"],
