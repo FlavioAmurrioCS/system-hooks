@@ -5,6 +5,17 @@
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "packageRules": [
     {
+      "description": "jactionlint v3 is arbitre and publishes no pre-commit hooks, which breaks main.py",
+      "matchDepNames": ["jactionlint", "jdx/jactionlint"],
+      "allowedVersions": "<3"
+    },
+    {
+      "description": "arbitre is a separate local hook here, not a replacement for jactionlint",
+      "matchDepNames": ["jactionlint", "jdx/jactionlint"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    },
+    {
       "description": "Update actionlint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["actionlint", "rhysd/actionlint"],
