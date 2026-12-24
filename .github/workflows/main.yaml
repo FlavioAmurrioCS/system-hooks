@@ -66,11 +66,9 @@ jobs:
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        # The `# Updated:` date isn't compared: main.py moves it on every run
-        # here, since the formatter changes the quotes it compares.
         run: |
           set -euo pipefail
-          if diff=$(git diff --exit-code -I '^# Updated: ' -- .pre-commit-hooks.yaml); then
+          if diff=$(git diff --exit-code -- .pre-commit-hooks.yaml); then
             status=success
             summary="Matches .pre-commit-config.yaml"
           else
