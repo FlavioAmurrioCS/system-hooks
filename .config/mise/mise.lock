@@ -671,9 +671,9 @@ url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/8560609
 provenance = "github-attestations"
 
 [[tools.trufflehog]]
-version = "v3.101.0"
+version = "3.101.0"
 backend = "aqua:trufflesecurity/trufflehog"
-specifiers = ["v3.101.0"]
+specifiers = ["3.101.0"]
 
 [tools.trufflehog."platforms.linux-arm64"]
 checksum = "sha256:24238c8ce1fd697755db00a229378c629e1f99bef43649e26632e845c3dcf0ea"
