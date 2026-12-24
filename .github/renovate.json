@@ -5,163 +5,163 @@
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "packageRules": [
     {
-      "description": "Update actionlint in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update actionlint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["actionlint", "rhysd/actionlint"],
       "groupName": "actionlint"
     },
     {
-      "description": "Update betterleaks in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update betterleaks in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["betterleaks", "betterleaks/betterleaks"],
       "groupName": "betterleaks"
     },
     {
-      "description": "Update mado in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update mado in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["github:akiomik/mado", "akiomik/mado"],
       "groupName": "mado"
     },
     {
-      "description": "Update shuck in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update shuck in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["github:ewhauser/shuck", "ewhauser/shuck"],
       "groupName": "shuck"
     },
     {
-      "description": "Update ryl in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update ryl in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["github:owenlamont/ryl", "owenlamont/ryl-pre-commit"],
       "groupName": "ryl"
     },
     {
-      "description": "Update dockerfmt in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update dockerfmt in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["github:reteps/dockerfmt", "reteps/dockerfmt"],
       "groupName": "dockerfmt"
     },
     {
-      "description": "Update gitleaks in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update gitleaks in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["gitleaks", "gitleaks/gitleaks"],
       "groupName": "gitleaks"
     },
     {
-      "description": "Update hadolint in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update hadolint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["hadolint", "hadolint/hadolint"],
       "groupName": "hadolint"
     },
     {
-      "description": "Update jactionlint in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update jactionlint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["jactionlint", "jdx/jactionlint"],
       "groupName": "jactionlint"
     },
     {
-      "description": "Update jsonschema in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update jsonschema in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["jsonschema", "sourcemeta/jsonschema"],
       "groupName": "jsonschema"
     },
     {
-      "description": "Update oxfmt in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update oxfmt in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["oxfmt", "oxc-project/mirrors-oxfmt"],
       "groupName": "oxfmt"
     },
     {
-      "description": "Update oxlint in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update oxlint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["oxlint", "oxc-project/mirrors-oxlint"],
       "groupName": "oxlint"
     },
     {
-      "description": "Update check-jsonschema in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update check-jsonschema in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["pypi:check-jsonschema", "python-jsonschema/check-jsonschema"],
       "groupName": "check-jsonschema"
     },
     {
-      "description": "Update pre-commit-hooks in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update pre-commit-hooks in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["pypi:pre-commit-hooks", "pre-commit/pre-commit-hooks"],
       "groupName": "pre-commit-hooks"
     },
     {
-      "description": "Update pyrefly in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update pyrefly in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["pypi:pyrefly", "facebook/pyrefly-pre-commit"],
       "groupName": "pyrefly"
     },
     {
-      "description": "Update uv-to-pipfile in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update uv-to-pipfile in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["pypi:uv-to-pipfile", "FlavioAmurrioCS/uv-to-pipfile"],
       "groupName": "uv-to-pipfile"
     },
     {
-      "description": "Update ripsecrets in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update ripsecrets in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["ripsecrets", "sirwart/ripsecrets"],
       "groupName": "ripsecrets"
     },
     {
-      "description": "Update ruff in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update ruff in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["ruff", "astral-sh/ruff-pre-commit"],
       "groupName": "ruff"
     },
     {
-      "description": "Update rumdl in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update rumdl in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["rumdl", "rvben/rumdl-pre-commit"],
       "groupName": "rumdl"
     },
     {
-      "description": "Update shellcheck in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update shellcheck in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["shellcheck", "shellcheck-py/shellcheck-py"],
       "groupName": "shellcheck"
     },
     {
-      "description": "Update shfmt in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update shfmt in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["shfmt", "scop/pre-commit-shfmt"],
       "groupName": "shfmt"
     },
     {
-      "description": "Update taplo in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update taplo in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["taplo", "ComPWA/taplo-pre-commit"],
       "groupName": "taplo"
     },
     {
-      "description": "Update tombi in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update tombi in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["tombi", "tombi-toml/tombi-pre-commit"],
       "groupName": "tombi"
     },
     {
-      "description": "Update trufflehog in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update trufflehog in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["trufflehog", "trufflesecurity/trufflehog"],
       "groupName": "trufflehog"
     },
     {
-      "description": "Update uv in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update uv in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["uv", "astral-sh/uv-pre-commit"],
       "groupName": "uv"
     },
     {
-      "description": "Update vale in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update vale in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["vale", "vale-cli/vale"],
       "groupName": "vale"
     },
     {
-      "description": "Update zizmor in .config/mise.toml and .pre-commit-config.yaml together",
+      "description": "Update zizmor in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["zizmor", "zizmorcore/zizmor-pre-commit"],
       "groupName": "zizmor"

@@ -368,7 +368,7 @@ url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools.oxfmt]]
 version = "0.83.0"
-aube = { path = "mise/locks/oxfmt/0.83.0", digest = "sha256:1bc46e1d5ff8038ba265c18c8160d12397168d4f7ea6411f0ee5db32b7c1d3b9" }
+aube = { path = "locks/oxfmt/0.83.0", digest = "sha256:1bc46e1d5ff8038ba265c18c8160d12397168d4f7ea6411f0ee5db32b7c1d3b9" }
 backend = "npm:oxfmt"
 specifiers = ["0.83.0"]
 
@@ -461,25 +461,25 @@ provenance = "github-attestations"
 version = "0.40.0"
 backend = "pypi:check-jsonschema"
 specifiers = ["0.40.0"]
-uv = { path = "mise/locks/pypi-check-jsonschema/0.40.0", digest = "sha256:52bfa4ee3cfd445f8694d802b5db9644f10714dc484c4054226e4115179f5070" }
+uv = { path = "locks/pypi-check-jsonschema/0.40.0", digest = "sha256:52bfa4ee3cfd445f8694d802b5db9644f10714dc484c4054226e4115179f5070" }
 
 [[tools."pypi:pre-commit-hooks"]]
 version = "6.0.0"
 backend = "pypi:pre-commit-hooks"
 specifiers = ["6.0.0"]
-uv = { path = "mise/locks/pypi-pre-commit-hooks/6.0.0", digest = "sha256:bc16e949dd769b2493f4564c3d04fc369078b7d606ac94ae7896bbe8b4e6d549" }
+uv = { path = "locks/pypi-pre-commit-hooks/6.0.0", digest = "sha256:bc16e949dd769b2493f4564c3d04fc369078b7d606ac94ae7896bbe8b4e6d549" }
 
 [[tools."pypi:pyrefly"]]
 version = "1.5.3"
 backend = "pypi:pyrefly"
 specifiers = ["1.5.3"]
-uv = { path = "mise/locks/pypi-pyrefly/1.5.3", digest = "sha256:eb8b24d3c260526552af3fbd32c7bf059f5a7fbca6c39c292194a73786e98d9e" }
+uv = { path = "locks/pypi-pyrefly/1.5.3", digest = "sha256:eb8b24d3c260526552af3fbd32c7bf059f5a7fbca6c39c292194a73786e98d9e" }
 
 [[tools."pypi:uv-to-pipfile"]]
 version = "0.0.7"
 backend = "pypi:uv-to-pipfile"
 specifiers = ["0.0.7"]
-uv = { path = "mise/locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:757868bd9582ebbfe3762f8eff6da0649acf5c967f12663b7f6cdcffbdedcad2" }
+uv = { path = "locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:757868bd9582ebbfe3762f8eff6da0649acf5c967f12663b7f6cdcffbdedcad2" }
 
 [[tools.ripsecrets]]
 version = "0.1.11"
@@ -758,7 +758,7 @@ url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887423075"
 
 [[tools.vp]]
 version = "1.11.1"
-aube = { path = "mise/locks/vp/1.11.1", digest = "sha256:7b222dc9a4e1f398bd39e45bdb8ac77e387e5853dea9f9d2be39952c1c8d62c3" }
+aube = { path = "locks/vp/1.11.1", digest = "sha256:7b222dc9a4e1f398bd39e45bdb8ac77e387e5853dea9f9d2be39952c1c8d62c3" }
 backend = "npm:vite-plus"
 specifiers = ["1.11.1"]
 

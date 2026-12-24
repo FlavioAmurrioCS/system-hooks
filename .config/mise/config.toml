@@ -38,6 +38,27 @@ vale = "3.32.0"
 vp = "1.11.1"
 zizmor = "1.33.1"
 
+[tasks.setup]
+description = "Sync vale styles and install the pre-commit hooks"
+depends = ["setup:*"]
+
+[tasks."setup:vale"]
+description = "Download the vale styles if they are missing or outdated"
+run = "vale sync --if-needed --plain-progress"
+
+[tasks."setup:pre-commit"]
+description = "Install the pre-commit git hook and its environments"
+# Both hook types, since the hooks include vale-commit-msg.
+run = "pre-commit install --install-hooks --hook-type pre-commit --hook-type commit-msg"
+
+[tasks.lint]
+description = "Run all pre-commit hooks on every file"
+run = "pre-commit run --all-files"
+
+[tasks.test]
+description = "Run the test suite with pytest"
+run = "uv run pytest"
+
 [tasks.bump]
 description = "Update upstream hook revs and regenerate .pre-commit-hooks.yaml"
 # jactionlint v3 is arbitre and has no hooks manifest, which fails autoupdate.

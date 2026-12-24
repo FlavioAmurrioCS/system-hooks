@@ -10,7 +10,7 @@ exclude: |-
     | \.changes/.*\.md$
   )
 # An exact version keeps nodeenv from parsing the newest Node.js release, which
-# crashes on prerelease versions such as v27.0.0-alpha. Match .config/mise.toml.
+# crashes on prerelease versions such as v27.0.0-alpha. Match .config/mise/config.toml.
 default_language_version:
   node: 26.13.1
 repos:

@@ -244,18 +244,35 @@ To update every upstream `rev` to its latest tag, then regenerate
 mise run bump
 ```
 
-`bump` doesn't update tool versions in `.config/mise.toml` or the `oxfmt`
-version in `additional_dependencies`. Update those by hand. It adds a
-`Bump hook versions.` changelog fragment. It skips `jactionlint`, which is
-frozen, and the development releases of `pyrefly`.
+`bump` doesn't update tool versions in `.config/mise/config.toml` or the
+`oxfmt` version in `additional_dependencies`. Update those by hand, and run
+`mise lock` after changing a tool version. It adds a `Bump hook versions.`
+changelog fragment. It skips `jactionlint`, which is frozen, and the
+development releases of `pyrefly`.
 
-### Hooks in CI
+Renovate updates a tool's version in `.config/mise/config.toml` and its hook's
+`rev` in the same PR. On those PRs, `bump.yaml` runs `main.py` and pushes the
+new `.pre-commit-hooks.yaml` with a changelog fragment.
 
-`pre-commit.yaml` runs this repository's hooks with the
-[`FlavioAmurrioCS/actions`](https://github.com/FlavioAmurrioCS/actions)
-`pre-commit` action and posts the results as one PR comment. `jdx/mise-action`
-installs every tool in `.config/mise.toml` and exports its `SKIP`, so CI skips
-the same hooks as a local run.
+### Workflows
+
+`main.yaml` runs on every PR and push to `main`:
+
+- `lint` runs this repository's hooks with the
+  [`FlavioAmurrioCS/actions`](https://github.com/FlavioAmurrioCS/actions)
+  `pre-commit` action. `jdx/mise-action` installs every tool in
+  `.config/mise/config.toml` and exports its `SKIP`, so CI skips the same hooks
+  as a local run.
+- `manifest` runs `main.py` and fails when `.pre-commit-hooks.yaml` is out of
+  date.
+- `test` runs pytest on Python 3.11 to 3.15 on Linux, and on 3.15 on macOS and
+  Windows.
+- `package` builds the distributions and installs each one in a clean
+  environment.
+- `report` posts every job's results as one PR comment. It's the check `main`
+  requires.
+
+On a tag, `main.yaml` also publishes to PyPI.
 
 ### Changelog and releases
 
@@ -281,5 +298,5 @@ Don't edit it by hand.
   `gh workflow run prepare-release.yaml -f version=vYYYY.MM.DD`.
 - Locally, `mise run release [vYYYY.MM.DD]` does the same roll-up. It refuses a
   version whose tag already exists.
-- The release PR is opened by GitHub Actions, so CI doesn't run on it
-  automatically.
+- GitHub Actions opens the release PR. Its checks wait until someone clicks
+  **Approve workflows to run** on it.
