@@ -293,6 +293,9 @@ Don't edit it by hand.
   `main.yaml` on the tag, which publishes to PyPI and attaches the signed
   distributions to the Release. If publishing fails, fix it and re-run
   `main.yaml` on the tag.
+- After the release, `release.yaml` comments on each closed issue that a PR in
+  the release closes, with a link to the release. Only PRs with a changelog
+  entry count, so CI and docs changes don't comment.
 - There's one release per day. If today's tag already exists, the fragments
   wait for the next day's scheduled run. To release sooner, pick a later date:
   `gh workflow run prepare-release.yaml -f version=vYYYY.MM.DD`.
