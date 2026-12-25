@@ -1,5 +1,12 @@
 # system-hooks Change Log
 
+## v2026.12.25 - 2026-12-25
+
+### Changed
+
+- This repository's `renovate-config-validator` check runs on Node.js 26.15.1. Published hooks are unchanged.
+- Bump hook versions.
+
 ## v2026.12.24 - 2026-12-24
 
 ### Fixed
