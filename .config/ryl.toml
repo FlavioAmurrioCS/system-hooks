@@ -1,9 +1,16 @@
 #:schema https://raw.githubusercontent.com/owenlamont/ryl/refs/heads/main/ryl.toml.schema.json
-# .ryl.toml: ryl's default preset, made stricter, and kept compatible with
-# Prettier (the VS Code default YAML formatter) and `oxfmt-yaml`.
+################################################################################
+# Location Docs: https://github.com/owenlamont/ryl/blob/main/docs/getting-started/migrating-from-yamllint.md#ryl-native-user-global-config
+# Location User: ~/.config/ryl/ryl.toml
+# Location User macOS: ~/Library/Application Support/ryl/ryl.toml (needed unless XDG_CONFIG_HOME is set)
+# Location Repo: ./.config/ryl.toml
+# Location Check: none built in; `ryl check <file>.yaml` should apply the rules below
+################################################################################
+# ryl's default preset (https://github.com/owenlamont/ryl/blob/main/docs/config-presets.md), made stricter, and kept
+# compatible with Prettier (the VS Code default YAML formatter) and `oxfmt-yaml`.
 
 indent-width = 2
-exclude = ["styles/"]
+exclude = ["styles/", ".copier-answers.yml"]
 
 # Prettier's YAML style
 [format]
