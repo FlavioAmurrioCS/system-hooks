@@ -7,10 +7,12 @@ Instructions for AI coding agents working in this repository.
 `system-hooks` republishes popular pre-commit hooks as `language: system`
 hooks, so they run the tools a project already has instead of building their
 own copies. Its Python package, published to PyPI, holds the
-`changelog-check` hook. It doesn't use the
-[copier-python](https://github.com/FlavioAmurrioCS/copier-python) template.
-Its version comes from Git tags as a date. Also, `.pre-commit-config.yaml` is
-the source of the published hooks, not just this repository's lint setup.
+`changelog-check` hook. The version comes from Git tags as a date.
+
+The shared setup comes from the `base` type of the
+[copier-python](https://github.com/FlavioAmurrioCS/copier-python) template, not
+from the types for Python packages. Also, `.pre-commit-config.yaml` is the
+source of the published hooks, not just this repository's lint setup.
 
 ## Layout
 
@@ -36,7 +38,8 @@ the source of the published hooks, not just this repository's lint setup.
   vocabulary under `styles/config/vocabularies/Project/` is tracked.
 - `.github/workflows/`: `main.yaml` runs lint, the manifest check, tests and a
   package check, and publishes to PyPI on a tag. `bump.yaml` regenerates the
-  manifest on Renovate PRs. `prepare-release.yaml` opens the release PR, and
+  manifest on Renovate PRs, and `mise-lock.yaml` reruns `mise lock` on them.
+  `prepare-release.yaml` opens the release PR, and
   `release.yaml` tags the release and starts `main.yaml` on the tag.
 
 ## Commands
@@ -96,6 +99,10 @@ checkout's code with this repository's arguments.
   publish a hooks manifest, so `main.py` and `prek autoupdate` would fail on
   it. `mise run bump` skips it, and the local `arbitre` hook replaces it.
   Don't take the v3 updates Renovate offers for `jactionlint`.
+- **Renovate opens a PR for each template update.** Change a config in the
+  template when it applies to other repositories too. Don't edit
+  `.copier-answers.yml`. The template's `.config/mise/conf.d/release.toml` is
+  left out on purpose, since releases here are dates.
 - **Run `mise lock` after changing a tool version** in
   `.config/mise/config.toml`.
 - **Type checking is strict.** `ty` and `pyrefly` both run in the hooks, and ruff
