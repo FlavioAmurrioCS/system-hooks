@@ -33,7 +33,7 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false # this workflow publishes on tags
-      - uses: FlavioAmurrioCS/actions/pre-commit@b619db789f55219d55cc1e956ad41988ee20ca86 # v1.6.0
+      - uses: FlavioAmurrioCS/actions/pre-commit@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -157,30 +157,27 @@ jobs:
           install_args: uv
           cache: false # this workflow publishes on tags
       - run: uv build
-      - name: Run each distribution in a clean environment
+      # hatch-vcs sets the version, and `uv version` can't read it. Without a tag,
+      # the source archive must match the wheel.
+      - id: version
         env:
           REF_TYPE: ${{ github.ref_type }}
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           wheels=(dist/*.whl)
-          want=$(basename "${wheels[0]}" | cut -d- -f2)
-          if [[ $REF_TYPE == tag ]]; then
-            # vYYYY.MM.DD, with the zeros that version normalization drops.
-            tag=$(sed -E 's/^v//; s/\.0+([0-9])/.\1/g' <<< "$TAG")
-            if [[ $want != "$tag" ]]; then
-              echo "::error::the wheel's version is $want, expected $tag from the tag"
-              exit 1
-            fi
-          fi
+          version=$(basename "${wheels[0]}" | cut -d- -f2)
+          if [[ $REF_TYPE == tag ]]; then version=$TAG; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Installs each distribution in a clean environment and checks its version.
+      - uses: FlavioAmurrioCS/actions/python-dist-check@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
+        with:
+          package: system-hooks
+          version: ${{ steps.version.outputs.version }}
+      - name: Run each distribution's commands
+        run: |
+          set -euo pipefail
           for dist in dist/*.whl dist/*.tar.gz; do
-            got=$(uv run --isolated --no-project --with "$dist" python -c \
-              'import importlib.metadata as m; print(m.version("system-hooks"))')
-            echo "$dist: $got"
-            if [[ $got != "$want" ]]; then
-              echo "::error::$dist installed version $got, expected $want"
-              exit 1
-            fi
             uvx --isolated --from "$dist" system-hooks
             uvx --isolated --from "$dist" changelog-check --help > /dev/null
           done
@@ -214,7 +211,7 @@ jobs:
           pattern: junit-*
           path: ${{ runner.temp }}/junit
       - if: ${{ !cancelled() }}
-        uses: FlavioAmurrioCS/actions/junit-report@b619db789f55219d55cc1e956ad41988ee20ca86 # v1.6.0
+        uses: FlavioAmurrioCS/actions/junit-report@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
         with:
           files: ${{ runner.temp }}/junit/*/junit.xml
           label: "{dir}"
@@ -225,14 +222,14 @@ jobs:
           pattern: coverage-*
           path: ${{ runner.temp }}/coverage
       - if: ${{ !cancelled() }}
-        uses: FlavioAmurrioCS/actions/coverage-report@b619db789f55219d55cc1e956ad41988ee20ca86 # v1.6.0
+        uses: FlavioAmurrioCS/actions/coverage-report@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
         with:
           files: ${{ runner.temp }}/coverage/*/coverage.xml
           title: Coverage
           annotate: true
           min-diff-coverage: 80
       - if: ${{ !cancelled() }}
-        uses: FlavioAmurrioCS/actions/sticky-comment@b619db789f55219d55cc1e956ad41988ee20ca86 # v1.6.0
+        uses: FlavioAmurrioCS/actions/sticky-comment@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
       - name: Every job passed
         if: ${{ !cancelled() }}
         env:
