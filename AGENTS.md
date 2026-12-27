@@ -92,9 +92,10 @@ checkout's code with this repository's arguments.
 - **Releases are dates.** `hatch-vcs` takes the version from the latest
   `vYYYY.MM.DD` tag, and `pyproject.toml` has none. Merging a changelog entry to
   `main` makes `prepare-release.yaml` open a `chore(release): vYYYY.MM.DD` PR.
-  Its checks wait for **Approve workflows to run**, since GitHub Actions opened
-  it. Merging it makes `release.yaml` tag `main` and start `main.yaml` on the
-  tag, which publishes. There's at most one release a day.
+  With a GitHub App in the `release-pr` environment, its checks start by
+  themselves. Without one, they wait for **Approve workflows to run**. Merging
+  it makes `release.yaml` tag `main` and start `main.yaml` on the tag, which
+  publishes. There's at most one release a day.
 - **`jactionlint` stays on v2.** Its v3 is renamed to `arbitre` and doesn't
   publish a hooks manifest, so `main.py` and `prek autoupdate` would fail on
   it. `mise run bump` skips it, and the local `arbitre` hook replaces it.

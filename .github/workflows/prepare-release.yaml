@@ -2,6 +2,10 @@
 ---
 # Opens or updates the `chore(release): vYYYY.MM.DD` PR that rolls the pending
 # changie fragments into CHANGELOG.md. Merging it runs release.yaml.
+#
+# With a GitHub App in the release-pr environment, CI starts on the PR by itself.
+# Without one, GitHub holds it until someone clicks "Approve workflows to run".
+# https://github.com/FlavioAmurrioCS/actions#use-your-own-github-app
 name: prepare-release
 
 on:
@@ -30,7 +34,12 @@ jobs:
   prepare-release:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
+    # Limit this environment to main before adding the App's key, so a PR's
+    # workflows can't read it.
+    environment:
+      name: release-pr
+      deployment: false
+    permissions: # for github.token, when there is no App
       contents: write # push the release branch
       pull-requests: write # open or update the release PR
     steps:
@@ -64,9 +73,19 @@ jobs:
         uses: FlavioAmurrioCS/actions/changie@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
         with:
           version: ${{ steps.version.outputs.version }}
+      # A wrong or missing key fails the job, instead of falling back to github.token.
+      - id: app
+        if: ${{ steps.changie.outputs.changed == 'true' && vars.APP_CLIENT_ID != '' }}
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - if: ${{ steps.changie.outputs.changed == 'true' }}
         uses: FlavioAmurrioCS/actions/sticky-pr@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
         with:
+          token: ${{ steps.app.outputs.token || github.token }}
           branch: chore/release
           title: "chore(release): ${{ steps.changie.outputs.version }}"
           add-paths: |

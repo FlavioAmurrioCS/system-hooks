@@ -301,5 +301,7 @@ Don't edit it by hand.
   `gh workflow run prepare-release.yaml -f version=vYYYY.MM.DD`.
 - Locally, `mise run release [vYYYY.MM.DD]` does the same roll-up. It refuses a
   version whose tag already exists.
-- GitHub Actions opens the release PR. Its checks wait until someone clicks
-  **Approve workflows to run** on it.
+- A GitHub App opens the release PR when the `release-pr` environment has one,
+  and its checks start by themselves. See the
+  [setup](https://github.com/FlavioAmurrioCS/actions#use-your-own-github-app).
+  Without an App, they wait until someone clicks **Approve workflows to run**.
