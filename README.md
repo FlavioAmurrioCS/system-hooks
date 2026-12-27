@@ -283,7 +283,8 @@ Don't edit it by hand.
   to `.changes/unreleased/`. The kinds are Added, Changed, Deprecated, Removed,
   Fixed and Security. Changes that only touch CI or docs don't need one. The
   `changelog-check` hook enforces this for `src/`, and for
-  `.pre-commit-config.yaml` when more than its comments change.
+  `.pre-commit-hooks.yaml` when more than its comments change. A new upstream
+  version often changes only those comments.
 - When a fragment is merged to `main`, `prepare-release.yaml` opens or updates a
   `chore(release): vYYYY.MM.DD` PR, named after today's date in UTC. It rolls
   the fragments into `.changes/vYYYY.MM.DD.md` and `CHANGELOG.md`, and the PR

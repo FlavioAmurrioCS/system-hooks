@@ -47,14 +47,11 @@ jobs:
         name: Add a changelog entry
         run: |
           set -euo pipefail
-          if git diff --quiet -- .pre-commit-hooks.yaml; then
-            body="Update the tool versions this repository's own checks use. Published hooks are unchanged."
-          else
-            body="Bump hook versions."
-          fi
-          # Fails when the config's data changed and the branch has no entry.
+          # changelog-check compares staged files with the base branch. It fails when a
+          # published hook changed, not just the comments, and the branch has no entry.
+          git add .pre-commit-hooks.yaml
           if ! prek run changelog-check --all-files > /dev/null; then
-            changie new --kind Changed --body "$body"
+            changie new --kind Changed --body "Bump hook versions."
             # The hooks format the new entry, such as ryl adding `---`.
             prek run --files .changes/unreleased/*.yaml > /dev/null || true
           fi

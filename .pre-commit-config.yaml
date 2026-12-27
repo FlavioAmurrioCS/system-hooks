@@ -95,9 +95,9 @@ repos:
         mise_tools: [vp, node]
       # This repository runs its checkout's code: the module only needs the
       # standard library, and the filter needs ruamel-yaml. It watches the package
-      # users install, and `.pre-commit-config.yaml`, the source of the hook
-      # definitions, when its data changes: the filter drops comment-only
-      # changes. CI and docs changes don't need a fragment.
+      # users install, and the published hooks when their data changes: the filter
+      # drops comment-only changes, such as an upstream version. CI and docs
+      # changes don't need a fragment.
       # main.py publishes the `published` values instead, with `language: system`.
       - id: changelog-check
         name: changelog-check
@@ -109,7 +109,7 @@ repos:
         always_run: true
         args:
           - src/
-          - .pre-commit-config.yaml
+          - .pre-commit-hooks.yaml
           - --filter-cmd
           - python scripts/yaml_data_changed.py
         mise_tools: [pypi:system-hooks]
