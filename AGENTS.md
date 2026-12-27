@@ -87,7 +87,7 @@ checkout's code with this repository's arguments.
 
 - **Add a changelog entry** with `changie new` for every user-facing change.
   The `changelog-check` hook requires one when `src/` changes, or when the
-  data of `.pre-commit-config.yaml` changes, not just its comments. CI-only
+  data of `.pre-commit-hooks.yaml` changes, not just its comments. CI-only
   and docs changes don't need one. Don't edit `CHANGELOG.md` yourself.
 - **Releases are dates.** `hatch-vcs` takes the version from the latest
   `vYYYY.MM.DD` tag, and `pyproject.toml` has none. Merging a changelog entry to
