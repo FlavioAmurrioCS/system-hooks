@@ -461,7 +461,7 @@ provenance = "github-attestations"
 version = "0.40.0"
 backend = "pypi:check-jsonschema"
 specifiers = ["0.40.0"]
-uv = { path = "locks/pypi-check-jsonschema/0.40.0", digest = "sha256:52bfa4ee3cfd445f8694d802b5db9644f10714dc484c4054226e4115179f5070" }
+uv = { path = "locks/pypi-check-jsonschema/0.40.0", digest = "sha256:1f752ed7d64fee65385cd211863bf1547cc4eea2b413c6844c8ffefb0cc6fafe" }
 
 [[tools."pypi:pre-commit-hooks"]]
 version = "6.0.0"
@@ -479,7 +479,7 @@ uv = { path = "locks/pypi-pyrefly/1.5.3", digest = "sha256:eb8b24d3c260526552af3
 version = "0.0.7"
 backend = "pypi:uv-to-pipfile"
 specifiers = ["0.0.7"]
-uv = { path = "locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:757868bd9582ebbfe3762f8eff6da0649acf5c967f12663b7f6cdcffbdedcad2" }
+uv = { path = "locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:b0bdf59fd03c9ca2ffad119fdd9337b176108c656fbd076418b27390f3506ea8" }
 
 [[tools.ripsecrets]]
 version = "0.1.11"
@@ -759,7 +759,7 @@ url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887423075"
 
 [[tools.vp]]
 version = "1.11.1"
-aube = { path = "locks/vp/1.11.1", digest = "sha256:7b222dc9a4e1f398bd39e45bdb8ac77e387e5853dea9f9d2be39952c1c8d62c3" }
+aube = { path = "locks/vp/1.11.1", digest = "sha256:37aa7659a0bfa099b29f7c81ae4ad5c7d4b0de92fe5e805e57b676efa8c613c1" }
 backend = "npm:vite-plus"
 specifiers = ["1.11.1"]
 
