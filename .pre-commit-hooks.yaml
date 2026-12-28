@@ -1128,7 +1128,7 @@
 #   https://github.com/oxc-project/mirrors-oxlint v1.98.0
 #   https://github.com/pre-commit/pre-commit-hooks v6.0.0
 #   https://github.com/python-jsonschema/check-jsonschema 0.40.0
-#   https://github.com/renovatebot/pre-commit-hooks 45.44.5
+#   https://github.com/renovatebot/pre-commit-hooks 45.47.1
 #   https://github.com/reteps/dockerfmt v1.0.0
 #   https://github.com/rhysd/actionlint v1.7.12
 #   https://github.com/rvben/rumdl-pre-commit v0.4.3
