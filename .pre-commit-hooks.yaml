@@ -1135,7 +1135,7 @@
 #   https://github.com/scop/pre-commit-shfmt v3.15.0-1
 #   https://github.com/shellcheck-py/shellcheck-py v0.12.0.1
 #   https://github.com/sirwart/ripsecrets v0.1.11
-#   https://github.com/sourcemeta/jsonschema v17.3.3
+#   https://github.com/sourcemeta/jsonschema v17.3.4
 #   https://github.com/tombi-toml/tombi-pre-commit v1.12.1
 #   https://github.com/trufflesecurity/trufflehog v3.101.0
 #   https://github.com/vale-cli/vale v3.32.0
