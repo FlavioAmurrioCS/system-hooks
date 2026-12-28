@@ -89,8 +89,8 @@ class Comparison:
 
 
 def comparison(base: str | None) -> Comparison:
-    from_ref = os.environ.get("PRE_COMMIT_FROM_REF")
-    to_ref = os.environ.get("PRE_COMMIT_TO_REF")
+    from_ref = os.environ.get("PRE_COMMIT_FROM_REF", "")
+    to_ref = os.environ.get("PRE_COMMIT_TO_REF", "")
     if from_ref and to_ref:
         return Comparison(git("merge-base", from_ref, to_ref).strip(), to_ref)
 
@@ -113,7 +113,7 @@ def comparison(base: str | None) -> Comparison:
 
 def default_bases() -> list[str]:
     """In a GitHub Actions pull request, its target branch first."""
-    target = os.environ.get("GITHUB_BASE_REF")
+    target = os.environ.get("GITHUB_BASE_REF", "")
     return [f"origin/{target}", *DEFAULT_BASES] if target else list(DEFAULT_BASES)
 
 
@@ -285,7 +285,7 @@ class Outcome:
         hint = ", such as with `changie new`" if self.changie else ""
         globs = " or ".join(code(glob) for glob in self.globs)
         lines = [f"Add one matching {globs}{hint}."]
-        if self.note:
+        if self.note is not None:
             lines.append(self.note)
         lines.append(f"To skip once: {code(f'SKIP={PROG} git commit ...')}")
         return lines
@@ -324,7 +324,7 @@ def check(args: argparse.Namespace) -> Outcome:
 
 def head_sha() -> str | None:
     """The commit the report describes: a pull request's head, otherwise the workflow's commit."""
-    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    event_path = os.environ.get("GITHUB_EVENT_PATH", "")
     if event_path:
         try:
             with open(event_path, encoding="utf-8") as f:
@@ -343,9 +343,9 @@ def head_sha() -> str | None:
 
 
 def run_url() -> str | None:
-    server = os.environ.get("GITHUB_SERVER_URL")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    run_id = os.environ.get("GITHUB_RUN_ID")
+    server = os.environ.get("GITHUB_SERVER_URL", "")
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
     return f"{server}/{repo}/actions/runs/{run_id}" if server and repo and run_id else None
 
 
@@ -381,10 +381,10 @@ def fragment(outcome: Outcome) -> dict[str, object]:
     else:
         report |= {"status": "success", "summary": "No watched files changed"}
     sha = head_sha()
-    if sha:
+    if sha is not None:
         report["sha"] = sha
     url = run_url()
-    if url:
+    if url is not None:
         report["runUrl"] = url
     return report
 
@@ -393,7 +393,7 @@ def report_dir(args: argparse.Namespace) -> str | None:
     """Where to write the fragment, or None to skip it."""
     if cast("bool", args.no_report):
         return None
-    explicit = cast("str | None", args.report_dir)
+    explicit = cast("str | None", args.report_dir) or ""
     if explicit:
         return explicit
     if os.environ.get("GITHUB_ACTIONS") != "true":
@@ -417,7 +417,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     outcome = check(args)
     directory = report_dir(args)
-    if directory:
+    if directory is not None:
         write_report(directory, outcome)
 
     if outcome.error is not None:

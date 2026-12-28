@@ -4,6 +4,7 @@ import logging
 import subprocess
 import tomllib
 from typing import TYPE_CHECKING
+from typing import cast
 
 import pytest
 
@@ -16,7 +17,7 @@ logger = logging.getLogger(__name__)
 def entrypoints() -> Iterable[tuple[str, str]]:
     with open("pyproject.toml", "rb") as f:
         pyproject = tomllib.load(f)
-        return pyproject["project"]["scripts"].items()  # ty: ignore[unsound-return-statement]
+        return cast("dict[str, str]", pyproject["project"]["scripts"]).items()
 
 
 @pytest.mark.parametrize("pair", entrypoints())
