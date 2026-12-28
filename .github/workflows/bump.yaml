@@ -98,4 +98,4 @@ jobs:
           paths: |
             .pre-commit-hooks.yaml
             .changes/unreleased
-          message: Add the generated manifest and changelog entry
+          message: Regenerate .pre-commit-hooks.yaml
