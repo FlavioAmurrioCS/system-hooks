@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-27
+# Updated: 2026-12-28
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -1119,7 +1119,7 @@
 #   https://github.com/ComPWA/taplo-pre-commit v0.9.3
 #   https://github.com/ewhauser/shuck v0.2.13
 #   https://github.com/facebook/pyrefly-pre-commit 1.5.3
-#   https://github.com/FlavioAmurrioCS/uv-to-pipfile v0.0.7
+#   https://github.com/FlavioAmurrioCS/uv-to-pipfile v0.1.0
 #   https://github.com/gitleaks/gitleaks v8.30.1
 #   https://github.com/hadolint/hadolint v2.17.0
 #   https://github.com/jdx/jactionlint v2.7.2
