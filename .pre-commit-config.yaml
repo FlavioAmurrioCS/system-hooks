@@ -282,7 +282,7 @@ repos:
       - id: uv-audit
         language: system
   - repo: https://github.com/FlavioAmurrioCS/uv-to-pipfile
-    rev: v0.0.7
+    rev: v0.1.0
     mise_tools: [pypi:uv-to-pipfile]
     hooks:
       - id: uv-to-pipfile
