@@ -1,4 +1,0 @@
----
-kind: Changed
-body: Internal type fixes in `changelog-check` for `ty` 1.5. It works as before.
-time: 2026-12-28T00:00:00.000000-05:00
