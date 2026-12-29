@@ -340,3 +340,15 @@ repos:
     hooks:
       - id: ripsecrets
         language: system
+  - repo: https://github.com/golangci/golangci-lint
+    rev: v2.16.0
+    mise_tools: [golangci-lint, go]
+    hooks:
+      # Not upstream's `golangci-lint`: it only checks changes since HEAD, so it
+      # finds nothing in a clean CI checkout.
+      - id: golangci-lint-full
+        language: system
+      - id: golangci-lint-fmt
+        language: system
+      - id: golangci-lint-config-verify
+        language: system

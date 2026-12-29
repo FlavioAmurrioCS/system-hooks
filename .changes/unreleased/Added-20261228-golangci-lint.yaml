@@ -1,0 +1,6 @@
+---
+kind: Added
+body: >-
+  `golangci-lint-full`, `golangci-lint-fmt` and `golangci-lint-config-verify` hooks for Go. Upstream's `golangci-lint`
+  hook is left out, since it only checks changes since the last commit.
+time: 2026-12-28T23:15:00.000000-05:00

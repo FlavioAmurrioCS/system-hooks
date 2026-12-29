@@ -358,6 +358,59 @@
 ################################################################################
 
 ################################################################################
+# region: https://github.com/golangci/golangci-lint
+################################################################################
+- id: golangci-lint-config-verify
+  name: golangci-lint-config-verify
+  description: Verifies the configuration file
+  entry: golangci-lint config verify
+  files: \.golangci\.(?:yml|yaml|toml|json)
+  language: system
+  pass_filenames: false
+- id: mise-golangci-lint-config-verify
+  name: golangci-lint-config-verify
+  description: Verifies the configuration file
+  entry: mise exec golangci-lint go -- golangci-lint config verify
+  files: \.golangci\.(?:yml|yaml|toml|json)
+  language: system
+  pass_filenames: false
+- id: golangci-lint-fmt
+  name: golangci-lint-fmt
+  description: Fast linters runner for Go. Formats all files in the repo.
+  entry: golangci-lint fmt
+  types: [go]
+  language: system
+  require_serial: true
+  pass_filenames: false
+- id: mise-golangci-lint-fmt
+  name: golangci-lint-fmt
+  description: Fast linters runner for Go. Formats all files in the repo.
+  entry: mise exec golangci-lint go -- golangci-lint fmt
+  types: [go]
+  language: system
+  require_serial: true
+  pass_filenames: false
+- id: golangci-lint-full
+  name: golangci-lint-full
+  description: Fast linters runner for Go. Runs on all files in the module. Use this hook if you use pre-commit in CI.
+  entry: golangci-lint run --fix
+  types: [go]
+  language: system
+  require_serial: true
+  pass_filenames: false
+- id: mise-golangci-lint-full
+  name: golangci-lint-full
+  description: Fast linters runner for Go. Runs on all files in the module. Use this hook if you use pre-commit in CI.
+  entry: mise exec golangci-lint go -- golangci-lint run --fix
+  types: [go]
+  language: system
+  require_serial: true
+  pass_filenames: false
+################################################################################
+# endregion: https://github.com/golangci/golangci-lint
+################################################################################
+
+################################################################################
 # region: https://github.com/hadolint/hadolint
 ################################################################################
 - id: hadolint
@@ -1121,6 +1174,7 @@
 #   https://github.com/facebook/pyrefly-pre-commit 1.5.3
 #   https://github.com/FlavioAmurrioCS/uv-to-pipfile v0.1.1
 #   https://github.com/gitleaks/gitleaks v8.30.1
+#   https://github.com/golangci/golangci-lint v2.16.0
 #   https://github.com/hadolint/hadolint v2.17.0
 #   https://github.com/jdx/jactionlint v2.7.2
 #   https://github.com/owenlamont/ryl-pre-commit v0.30.1
