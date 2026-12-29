@@ -80,6 +80,12 @@
       "groupName": "gitleaks"
     },
     {
+      "description": "Update golangci-lint in .config/mise/config.toml and .pre-commit-config.yaml together",
+      "matchManagers": ["mise", "pre-commit"],
+      "matchDepNames": ["golangci-lint", "golangci/golangci-lint"],
+      "groupName": "golangci-lint"
+    },
+    {
       "description": "Update hadolint in .config/mise/config.toml and .pre-commit-config.yaml together",
       "matchManagers": ["mise", "pre-commit"],
       "matchDepNames": ["hadolint", "hadolint/hadolint"],

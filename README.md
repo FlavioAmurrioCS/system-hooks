@@ -87,6 +87,7 @@ The `mise-` variants only need mise.
 | `mise` | `mise-fmt`, `mise-lock` | local |
 | `shellcheck` | `shellcheck` | [shellcheck-py/shellcheck-py](https://github.com/shellcheck-py/shellcheck-py) |
 | `shuck` | `shuck` | [ewhauser/shuck](https://github.com/ewhauser/shuck) |
+| `golangci-lint` | `golangci-lint-full`, `golangci-lint-fmt`, `golangci-lint-config-verify` | [golangci/golangci-lint](https://github.com/golangci/golangci-lint) |
 | `dockerfmt` | `dockerfmt` | [reteps/dockerfmt](https://github.com/reteps/dockerfmt) |
 | `hadolint` | `hadolint` | [hadolint/hadolint](https://github.com/hadolint/hadolint) |
 | `rumdl` | `rumdl-fmt`, `rumdl-check` | [rvben/rumdl-pre-commit](https://github.com/rvben/rumdl-pre-commit) |
