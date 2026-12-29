@@ -1,5 +1,15 @@
 # system-hooks Change Log
 
+## v2026.12.29 - 2026-12-29
+
+### Added
+
+- `golangci-lint-full`, `golangci-lint-fmt` and `golangci-lint-config-verify` hooks for Go. Upstream's `golangci-lint` hook is left out, since it only checks changes since the last commit.
+
+### Changed
+
+- Internal type fixes in `changelog-check` for `ty` 1.5. It works as before.
+
 ## v2026.12.25 - 2026-12-25
 
 ### Changed
