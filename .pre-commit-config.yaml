@@ -38,7 +38,7 @@ repos:
         language: system
         additional_dependencies: []
   - repo: https://github.com/oxc-project/mirrors-oxlint
-    rev: v1.98.0
+    rev: v1.99.0
     mise_tools: [oxlint]
     hooks:
       - id: oxlint
