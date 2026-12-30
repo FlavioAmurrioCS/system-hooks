@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-29
+# Updated: 2026-12-30
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -1192,6 +1192,6 @@
 #   https://github.com/sourcemeta/jsonschema v17.3.4
 #   https://github.com/tombi-toml/tombi-pre-commit v1.12.1
 #   https://github.com/trufflesecurity/trufflehog v3.101.0
-#   https://github.com/vale-cli/vale v3.32.0
+#   https://github.com/vale-cli/vale v3.33.1
 #   https://github.com/zizmorcore/zizmor-pre-commit v1.33.1
 ################################################################################
