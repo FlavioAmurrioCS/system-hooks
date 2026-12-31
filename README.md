@@ -1,5 +1,9 @@
 # system-hooks
 
+[![Tests](https://github.com/FlavioAmurrioCS/system-hooks/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/FlavioAmurrioCS/system-hooks/actions/workflows/main.yaml?query=branch%3Amain)
+[![PyPI - Version](https://img.shields.io/pypi/v/system-hooks.svg)](https://pypi.org/project/system-hooks)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/system-hooks.svg)](https://pypi.org/project/system-hooks)
+
 Popular [pre-commit](https://pre-commit.com) hooks, republished as
 `language: system` hooks. Instead of pre-commit building an isolated environment
 for each tool, these hooks run the tools you already have.
