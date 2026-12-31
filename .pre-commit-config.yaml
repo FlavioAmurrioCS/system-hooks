@@ -226,7 +226,7 @@ repos:
         language: system
         args: [--offline]
   - repo: https://github.com/owenlamont/ryl-pre-commit
-    rev: v0.30.1
+    rev: v0.31.0
     mise_tools: [github:owenlamont/ryl]
     hooks:
       - id: ryl-check
