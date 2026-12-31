@@ -1177,7 +1177,7 @@
 #   https://github.com/golangci/golangci-lint v2.16.0
 #   https://github.com/hadolint/hadolint v2.17.0
 #   https://github.com/jdx/jactionlint v2.7.2
-#   https://github.com/owenlamont/ryl-pre-commit v0.30.1
+#   https://github.com/owenlamont/ryl-pre-commit v0.31.0
 #   https://github.com/oxc-project/mirrors-oxfmt v0.84.0
 #   https://github.com/oxc-project/mirrors-oxlint v1.99.0
 #   https://github.com/pre-commit/pre-commit-hooks v6.0.0
