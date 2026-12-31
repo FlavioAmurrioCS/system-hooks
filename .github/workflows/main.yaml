@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # changelog-check compares with origin/main
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           cache: false # this workflow publishes on tags
       - uses: FlavioAmurrioCS/actions/pre-commit@fe6aa45abd1639f7f4dc9a8db7d3ea9f2e137b07 # v1.10.0
@@ -70,7 +70,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           cache: false # this workflow publishes on tags
       # Linux `env` doesn't split the shebang's arguments, so call uv directly.
@@ -136,7 +136,7 @@ jobs:
         with:
           persist-credentials: false
       # The mise config has no Python, so uv installs the one UV_PYTHON names.
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: uv
           cache: false # this workflow publishes on tags
@@ -168,7 +168,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # hatch-vcs takes the version from the latest tag
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: uv
           cache: false # this workflow publishes on tags
