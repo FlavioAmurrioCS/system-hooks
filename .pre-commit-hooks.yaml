@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-30
+# Updated: 2026-12-31
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -1185,7 +1185,7 @@
 #   https://github.com/renovatebot/pre-commit-hooks 45.49.6
 #   https://github.com/reteps/dockerfmt v1.0.0
 #   https://github.com/rhysd/actionlint v1.7.12
-#   https://github.com/rvben/rumdl-pre-commit v0.4.3
+#   https://github.com/rvben/rumdl-pre-commit v0.4.4
 #   https://github.com/scop/pre-commit-shfmt v3.15.0-1
 #   https://github.com/shellcheck-py/shellcheck-py v0.12.0.1
 #   https://github.com/sirwart/ripsecrets v0.1.11
