@@ -787,10 +787,10 @@ url = "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_Wi
 url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/924165916"
 
 [[tools.vp]]
-version = "1.11.1"
-aube = { path = "locks/vp/1.11.1", digest = "sha256:37aa7659a0bfa099b29f7c81ae4ad5c7d4b0de92fe5e805e57b676efa8c613c1" }
+version = "1.12.0"
+aube = { path = "locks/vp/1.12.0", digest = "sha256:a4bffeebc79dce401ed72cc11575ccedfc9ced8e65a701e0b062af23a9dd01b7" }
 backend = "npm:vite-plus"
-specifiers = ["1.11.1"]
+specifiers = ["1.12.0"]
 
 [tools.vp.provenance]
 repository = "github.com/voidzero-dev/vite-plus"
