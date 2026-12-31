@@ -288,7 +288,7 @@ repos:
       - id: uv-to-pipfile
         language: system
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.49.6
+    rev: 45.50.1
     mise_tools: [npm:renovate, node]
     hooks:
       # Upstream's node environment: mise's npm installer refuses
