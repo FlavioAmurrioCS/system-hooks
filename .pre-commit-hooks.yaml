@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-hooks.json
 ---
-# Updated: 2026-12-31
+# Updated: 2027-01-01
 ################################################################################
 # region: https://github.com/akiomik/mado
 ################################################################################
@@ -1182,7 +1182,7 @@
 #   https://github.com/oxc-project/mirrors-oxlint v1.99.0
 #   https://github.com/pre-commit/pre-commit-hooks v6.0.0
 #   https://github.com/python-jsonschema/check-jsonschema 0.40.0
-#   https://github.com/renovatebot/pre-commit-hooks 45.51.0
+#   https://github.com/renovatebot/pre-commit-hooks 45.53.0
 #   https://github.com/reteps/dockerfmt v1.0.0
 #   https://github.com/rhysd/actionlint v1.7.12
 #   https://github.com/rvben/rumdl-pre-commit v0.4.4
