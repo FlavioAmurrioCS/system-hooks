@@ -505,10 +505,10 @@ specifiers = ["1.5.3"]
 uv = { path = "locks/pypi-pyrefly/1.5.3", digest = "sha256:eb8b24d3c260526552af3fbd32c7bf059f5a7fbca6c39c292194a73786e98d9e" }
 
 [[tools."pypi:uv-to-pipfile"]]
-version = "0.0.7"
+version = "0.3.1"
 backend = "pypi:uv-to-pipfile"
-specifiers = ["0.0.7"]
-uv = { path = "locks/pypi-uv-to-pipfile/0.0.7", digest = "sha256:b0bdf59fd03c9ca2ffad119fdd9337b176108c656fbd076418b27390f3506ea8" }
+specifiers = ["0.3.1"]
+uv = { path = "locks/pypi-uv-to-pipfile/0.3.1", digest = "sha256:b2f84fcaf4a280392a6c04d36f9e9b2445102e4bb4786271d3fcb551ea75c2d8" }
 
 [[tools.ripsecrets]]
 version = "0.1.11"
