@@ -204,7 +204,7 @@ repos:
       - id: mado
         language: system
   - repo: https://github.com/vale-cli/vale
-    rev: v3.33.1
+    rev: v3.33.2
     mise_tools: [vale]
     hooks:
       # Before `vale`, so a fresh clone has the configuration's packages.
