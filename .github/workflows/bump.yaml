@@ -38,7 +38,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
           fetch-depth: 0 # the changie check compares with the base branch
-      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       # Linux `env` doesn't split the shebang's arguments, so call uv directly.
       - run: uv run --script main.py
       # The hooks format main.py's output. The next step decides what to push.
